@@ -248,7 +248,8 @@ export default function Backup() {
         platform: Platform.OS,
       });
 
-      const base64Data = btoa(contactsData);
+      // Unicode-safe base64 encoding
+      const base64Data = btoa(unescape(encodeURIComponent(contactsData)));
 
       await backupAPI.create({
         user_id: user.id,
