@@ -90,6 +90,31 @@ export default function Backup() {
     setLoading(true);
 
     try {
+      // Web platform - mock file backup
+      if (Platform.OS === 'web') {
+        for (const file of selectedFiles) {
+          // Create mock base64 data
+          const mockContent = `Mock file content for: ${file.name}`;
+          const base64 = btoa(unescape(encodeURIComponent(mockContent)));
+
+          await backupAPI.create({
+            user_id: user.id,
+            file_name: file.name,
+            file_type: file.mimeType || 'application/octet-stream',
+            file_data: base64,
+          });
+        }
+
+        Alert.alert(
+          'Test Başarılı! ✅',
+          `${selectedFiles.length} örnek dosya yedeklendi.\n\nGerçek mobil cihazda bu işlem seçtiğiniz dosyaların gerçek içeriğini yedekleyecektir.`
+        );
+        setSelectedFiles([]);
+        setLoading(false);
+        return;
+      }
+
+      // Mobile platform - real file backup
       for (const file of selectedFiles) {
         // Read file as base64
         const base64 = await FileSystem.readAsStringAsync(file.uri, {
