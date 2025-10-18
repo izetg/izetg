@@ -241,7 +241,7 @@ export default function Backup() {
                     contacts: mockContacts,
                     backup_date: new Date().toISOString(),
                     platform: 'web_test',
-                    note: 'Bu örnek veridir. Gerçek cihazda gerçek rehber verileri kullanılır.',
+                    note: 'This is sample data. Real device will backup actual contacts.',
                   });
 
                   // Unicode-safe base64 encoding
