@@ -335,7 +335,7 @@ export default function Backup() {
   };
 
   const handleDeleteContacts = async () => {
-    // Web platformunda mock test yap
+    // Mock test on web platform
     if (Platform.OS === 'web') {
       Alert.alert(
         'Web Test Mode',
