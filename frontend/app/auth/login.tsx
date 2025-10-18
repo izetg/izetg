@@ -24,12 +24,12 @@ export default function Login() {
 
   const handleLogin = async () => {
     if (!email || !pin) {
-      Alert.alert('Hata', 'Lütfen e-posta ve PIN kodunuzu girin');
+      Alert.alert('Error', 'Please enter your email and PIN');
       return;
     }
 
     if (pin.length !== 4) {
-      Alert.alert('Hata', 'PIN 4 haneli olmalıdır');
+      Alert.alert('Error', 'PIN must be 4 digits');
       return;
     }
 
@@ -40,8 +40,8 @@ export default function Login() {
       router.replace('/home');
     } catch (error: any) {
       Alert.alert(
-        'Hata',
-        error.response?.data?.detail || 'Giriş başarısız oldu'
+        'Error',
+        error.response?.data?.detail || 'Login failed'
       );
     } finally {
       setLoading(false);
@@ -55,17 +55,17 @@ export default function Login() {
         style={styles.keyboardView}
       >
         <View style={styles.content}>
-          <Text style={styles.title}>Hoş Geldiniz</Text>
-          <Text style={styles.subtitle}>Hesabınıza giriş yapın</Text>
+          <Text style={styles.title}>Welcome Back</Text>
+          <Text style={styles.subtitle}>Login to your account</Text>
 
           <View style={styles.form}>
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>E-posta</Text>
+              <Text style={styles.label}>Email</Text>
               <TextInput
                 style={styles.input}
                 value={email}
                 onChangeText={setEmail}
-                placeholder="ornek@email.com"
+                placeholder="example@email.com"
                 placeholderTextColor="#6b7280"
                 keyboardType="email-address"
                 autoCapitalize="none"
@@ -73,7 +73,7 @@ export default function Login() {
             </View>
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>PIN (4 Haneli)</Text>
+              <Text style={styles.label}>PIN (4 Digits)</Text>
               <TextInput
                 style={styles.input}
                 value={pin}
@@ -94,7 +94,7 @@ export default function Login() {
               {loading ? (
                 <ActivityIndicator color="#ffffff" />
               ) : (
-                <Text style={styles.buttonText}>Giriş Yap</Text>
+                <Text style={styles.buttonText}>Login</Text>
               )}
             </TouchableOpacity>
 
@@ -102,7 +102,7 @@ export default function Login() {
               style={styles.linkButton}
               onPress={() => router.push('/auth/register')}
             >
-              <Text style={styles.linkText}>Hesabınız yok mu? Kayıt olun</Text>
+              <Text style={styles.linkText}>Don't have an account? Sign up</Text>
             </TouchableOpacity>
           </View>
         </View>
