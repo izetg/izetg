@@ -526,7 +526,7 @@ export default function Backup() {
               onPress={handlePickDocuments}
             >
               <Ionicons name="folder-open" size={20} color="#ffffff" />
-              <Text style={styles.secondaryButtonText}>Dosya Seç</Text>
+              <Text style={styles.secondaryButtonText}>Select Files</Text>
             </TouchableOpacity>
 
             {selectedFiles.length > 0 && (
