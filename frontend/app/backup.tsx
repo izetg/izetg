@@ -23,7 +23,7 @@ export default function Backup() {
   const [selectedFiles, setSelectedFiles] = useState<any[]>([]);
 
   const handlePickDocuments = async () => {
-    // Web platformunda mock test
+    // Mock test on web platform
     if (Platform.OS === 'web') {
       Alert.alert(
         'Web Test Mode',
