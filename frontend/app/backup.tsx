@@ -177,9 +177,9 @@ export default function Backup() {
                 file_data: base64Data,
               });
 
-              Alert.alert('Başarılı', 'Hızlı yedekleme tamamlandı!');
+              Alert.alert('Success', 'Quick backup completed!');
             } catch (error) {
-              Alert.alert('Hata', 'Yedekleme başarısız oldu');
+              Alert.alert('Error', 'Backup failed');
             } finally {
               setLoading(false);
             }
