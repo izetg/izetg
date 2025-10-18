@@ -323,12 +323,12 @@ export default function Backup() {
       });
 
       Alert.alert(
-        'Başarılı',
-        `${formattedContacts.length} kişi başarıyla yedeklendi!`
+        'Success',
+        `${formattedContacts.length} contacts successfully backed up!`
       );
     } catch (error) {
       console.error('Contact backup error:', error);
-      Alert.alert('Hata', 'Rehber yedeklenemedi');
+      Alert.alert('Error', 'Could not backup contacts');
     } finally {
       setLoading(false);
     }
