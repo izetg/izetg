@@ -429,10 +429,10 @@ export default function Backup() {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Ionicons name="flash" size={24} color="#ef4444" />
-            <Text style={styles.sectionTitle}>Hızlı Yedekleme</Text>
+            <Text style={styles.sectionTitle}>Quick Backup</Text>
           </View>
           <Text style={styles.sectionDescription}>
-            Uygulama verilerinizi ve güvenilir kişilerinizi anlık yedekleyin.
+            Instantly backup your app data and trusted contacts.
           </Text>
           <TouchableOpacity
             style={styles.primaryButton}
