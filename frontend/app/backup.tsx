@@ -422,7 +422,7 @@ export default function Backup() {
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <Text style={styles.description}>
-          Önemli dosyalarınızı güvenli bulut depolamaya yedekleyin. Acil durumlarda bu veriler korunacaktır.
+          Back up your important files to secure cloud storage. This data will be protected in emergencies.
         </Text>
 
         {/* Quick Backup */}
