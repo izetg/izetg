@@ -552,9 +552,9 @@ export default function Backup() {
         <View style={styles.infoBox}>
           <Ionicons name="information-circle" size={24} color="#3b82f6" />
           <View style={styles.infoContent}>
-            <Text style={styles.infoTitle}>Otomatik Yedekleme</Text>
+            <Text style={styles.infoTitle}>Automatic Backup</Text>
             <Text style={styles.infoText}>
-              Acil durum tetiklendiğinde, seçtiğiniz tüm dosyalar otomatik olarak yedeklenecek ve güvenli bir şekilde saklanacaktır.
+              When an emergency is triggered, all your selected files will be automatically backed up and stored securely.
             </Text>
           </View>
         </View>
