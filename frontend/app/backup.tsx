@@ -195,7 +195,7 @@ export default function Backup() {
     try {
       setLoading(true);
 
-      // Web platformunda mock data kullan
+      // Use mock data on web platform
       if (Platform.OS === 'web') {
         Alert.alert(
           'Web Test Mode',
