@@ -105,7 +105,7 @@ export default function Contacts() {
           keyboardShouldPersistTaps="handled"
         >
           <Text style={styles.description}>
-            Acil durumlarda bilgilendirilecek güvenilir kişilerinizi ekleyin.
+            Add trusted contacts who will be notified in emergencies.
           </Text>
 
           {/* Contact List */}
@@ -114,7 +114,7 @@ export default function Contacts() {
               <View style={styles.emptyState}>
                 <Ionicons name="people-outline" size={64} color="#6b7280" />
                 <Text style={styles.emptyText}>
-                  Henüz güvenilir kişi eklenmedi
+                  No trusted contacts added yet
                 </Text>
               </View>
             ) : (
@@ -144,38 +144,38 @@ export default function Contacts() {
           {/* Add Contact Form */}
           {isAdding ? (
             <View style={styles.form}>
-              <Text style={styles.formTitle}>Yeni Kişi Ekle</Text>
+              <Text style={styles.formTitle}>Add New Contact</Text>
 
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>Ad Soyad *</Text>
+                <Text style={styles.label}>Full Name *</Text>
                 <TextInput
                   style={styles.input}
                   value={name}
                   onChangeText={setName}
-                  placeholder="Örn: Ahmet Yılmaz"
+                  placeholder="e.g. John Doe"
                   placeholderTextColor="#6b7280"
                 />
               </View>
 
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>Telefon *</Text>
+                <Text style={styles.label}>Phone *</Text>
                 <TextInput
                   style={styles.input}
                   value={phone}
                   onChangeText={setPhone}
-                  placeholder="+90 555 123 45 67"
+                  placeholder="+1 555 123 4567"
                   placeholderTextColor="#6b7280"
                   keyboardType="phone-pad"
                 />
               </View>
 
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>E-posta (Opsiyonel)</Text>
+                <Text style={styles.label}>Email (Optional)</Text>
                 <TextInput
                   style={styles.input}
                   value={email}
                   onChangeText={setEmail}
-                  placeholder="ornek@email.com"
+                  placeholder="example@email.com"
                   placeholderTextColor="#6b7280"
                   keyboardType="email-address"
                   autoCapitalize="none"
@@ -192,14 +192,14 @@ export default function Contacts() {
                     setEmail('');
                   }}
                 >
-                  <Text style={styles.cancelFormButtonText}>Vazgeç</Text>
+                  <Text style={styles.cancelFormButtonText}>Cancel</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
                   style={styles.saveButton}
                   onPress={handleAddContact}
                 >
-                  <Text style={styles.saveButtonText}>Kaydet</Text>
+                  <Text style={styles.saveButtonText}>Save</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -209,7 +209,7 @@ export default function Contacts() {
               onPress={() => setIsAdding(true)}
             >
               <Ionicons name="add-circle" size={24} color="#ffffff" />
-              <Text style={styles.addButtonText}>Yeni Kişi Ekle</Text>
+              <Text style={styles.addButtonText}>Add New Contact</Text>
             </TouchableOpacity>
           )}
         </ScrollView>
