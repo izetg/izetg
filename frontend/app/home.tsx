@@ -54,22 +54,22 @@ export default function Home() {
       setIsMonitoring(newStatus);
       updateMonitoring(newStatus);
       Alert.alert(
-        'Başarılı',
-        newStatus ? 'İzleme aktif edildi' : 'İzleme durduruldu'
+        'Success',
+        newStatus ? 'Monitoring activated' : 'Monitoring stopped'
       );
     } catch (error) {
-      Alert.alert('Hata', 'İzleme durumu değiştirilemedi');
+      Alert.alert('Error', 'Could not change monitoring status');
     }
   };
 
   const handlePanicButton = () => {
     Alert.alert(
-      'ACİL DURUM',
-      'Acil durum protokolünü başlatmak istediğinizden emin misiniz?',
+      'EMERGENCY',
+      'Are you sure you want to start the emergency protocol?',
       [
-        { text: 'Vazgeç', style: 'cancel' },
+        { text: 'Cancel', style: 'cancel' },
         {
-          text: 'Evet, Başlat',
+          text: 'Yes, Start',
           style: 'destructive',
           onPress: () => router.push('/emergency'),
         },
@@ -78,10 +78,10 @@ export default function Home() {
   };
 
   const handleLogout = () => {
-    Alert.alert('Çıkış', 'Hesabınızdan çıkış yapmak istiyor musunuz?', [
-      { text: 'Vazgeç', style: 'cancel' },
+    Alert.alert('Logout', 'Do you want to logout from your account?', [
+      { text: 'Cancel', style: 'cancel' },
       {
-        text: 'Çıkış Yap',
+        text: 'Logout',
         style: 'destructive',
         onPress: async () => {
           await logout();
