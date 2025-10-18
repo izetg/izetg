@@ -151,6 +151,8 @@ async def delete_user_backups(user_id: str):
 @api_router.post("/emergency/trigger", response_model=EmergencyLog)
 async def trigger_emergency(emergency: EmergencyTrigger):
     """Trigger emergency protocol"""
+    from notification_service import notification_service
+    
     # Create emergency log
     emergency_log = EmergencyLog(
         user_id=emergency.user_id,
@@ -167,8 +169,19 @@ async def trigger_emergency(emergency: EmergencyTrigger):
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
     
-    # TODO: Send notifications (SMS/Email) - Will be implemented later
-    # For now, just log the emergency
+    # Send real SMS and Email notifications
+    contacts = user.get("trusted_contacts", [])
+    if contacts:
+        try:
+            result = notification_service.send_emergency_notifications(
+                user_name=user.get("name", "Kullanıcı"),
+                contacts=contacts,
+                location=emergency.location,
+                emergency_type=emergency.trigger_type
+            )
+            logging.info(f"Notification result: {result}")
+        except Exception as e:
+            logging.error(f"Failed to send notifications: {e}")
     
     # Update status to notified
     await db.emergency_logs.update_one(
