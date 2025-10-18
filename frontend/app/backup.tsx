@@ -275,8 +275,8 @@ export default function Backup() {
       
       if (status !== 'granted') {
         Alert.alert(
-          'İzin Gerekli',
-          'Rehber erişimi için izin vermeniz gerekiyor.'
+          'Permission Required',
+          'Contact access permission is required.'
         );
         setLoading(false);
         return;
