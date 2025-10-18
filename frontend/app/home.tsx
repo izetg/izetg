@@ -99,7 +99,7 @@ export default function Home() {
         {/* Header */}
         <View style={styles.header}>
           <View>
-            <Text style={styles.greeting}>Merhaba,</Text>
+            <Text style={styles.greeting}>Hello,</Text>
             <Text style={styles.userName}>{user.name}</Text>
           </View>
           <TouchableOpacity onPress={handleLogout} style={styles.logoutButton}>
@@ -116,13 +116,13 @@ export default function Home() {
               color={isMonitoring ? '#10b981' : '#6b7280'}
             />
             <Text style={styles.statusTitle}>
-              {isMonitoring ? 'Korunuyorsunuz' : 'İzleme Kapalı'}
+              {isMonitoring ? 'You are Protected' : 'Monitoring Off'}
             </Text>
           </View>
           <Text style={styles.statusDescription}>
             {isMonitoring
-              ? 'Sistem aktif olarak sizi izliyor ve acil durumlarda otomatik müdahale edecek.'
-              : 'İzlemeyi aktif ederek kendinizi koruma altına alın.'}
+              ? 'The system is actively monitoring you and will intervene automatically in emergencies.'
+              : 'Activate monitoring to protect yourself.'}
           </Text>
           <TouchableOpacity
             style={[
@@ -137,14 +137,14 @@ export default function Home() {
                 isMonitoring && styles.toggleButtonTextActive,
               ]}
             >
-              {isMonitoring ? 'İzlemeyi Durdur' : 'İzlemeyi Başlat'}
+              {isMonitoring ? 'Stop Monitoring' : 'Start Monitoring'}
             </Text>
           </TouchableOpacity>
         </View>
 
         {/* Panic Button */}
         <View style={styles.panicSection}>
-          <Text style={styles.sectionTitle}>Acil Durum</Text>
+          <Text style={styles.sectionTitle}>Emergency</Text>
           <Animated.View style={{ transform: [{ scale: pulseAnim }] }}>
             <TouchableOpacity
               style={styles.panicButton}
@@ -152,9 +152,9 @@ export default function Home() {
               activeOpacity={0.8}
             >
               <Ionicons name="alert-circle" size={64} color="#ffffff" />
-              <Text style={styles.panicButtonText}>PANİK BUTONU</Text>
+              <Text style={styles.panicButtonText}>PANIC BUTTON</Text>
               <Text style={styles.panicButtonSubtext}>
-                Acil durumda buraya basın
+                Press here in emergency
               </Text>
             </TouchableOpacity>
           </Animated.View>
@@ -162,31 +162,31 @@ export default function Home() {
 
         {/* Quick Actions */}
         <View style={styles.quickActions}>
-          <Text style={styles.sectionTitle}>Hızlı Erişim</Text>
+          <Text style={styles.sectionTitle}>Quick Access</Text>
           <View style={styles.actionGrid}>
             <ActionCard
               icon="people"
-              title="Güvenilir Kişiler"
-              subtitle={`${user.trusted_contacts?.length || 0} kişi`}
+              title="Trusted Contacts"
+              subtitle={`${user.trusted_contacts?.length || 0} contacts`}
               onPress={() => router.push('/contacts')}
             />
             <ActionCard
               icon="cloud-upload"
-              title="Veri Yedekleme"
-              subtitle="Dosyalarınızı yedekleyin"
+              title="Data Backup"
+              subtitle="Backup your files"
               onPress={() => router.push('/backup')}
             />
             <ActionCard
               icon="settings"
-              title="Ayarlar"
-              subtitle="Uygulamayı yapılandırın"
+              title="Settings"
+              subtitle="Configure app"
               onPress={() => router.push('/settings')}
             />
             <ActionCard
               icon="document-text"
-              title="Geçmiş"
-              subtitle="Acil durum logları"
-              onPress={() => Alert.alert('Yakında', 'Bu özellik yakında eklenecek')}
+              title="History"
+              subtitle="Emergency logs"
+              onPress={() => Alert.alert('Coming Soon', 'This feature will be added soon')}
             />
           </View>
         </View>
