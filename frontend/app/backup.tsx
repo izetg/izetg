@@ -147,12 +147,12 @@ export default function Backup() {
     if (!user) return;
 
     Alert.alert(
-      'Hızlı Yedekleme',
-      'Uygulama verileriniz yedeklenecek. Devam etmek istiyor musunuz?',
+      'Quick Backup',
+      'Your app data will be backed up. Do you want to continue?',
       [
-        { text: 'Vazgeç', style: 'cancel' },
+        { text: 'Cancel', style: 'cancel' },
         {
-          text: 'Yedekle',
+          text: 'Backup',
           onPress: async () => {
             setLoading(true);
             try {
