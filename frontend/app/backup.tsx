@@ -131,7 +131,81 @@ export default function Backup() {
     try {
       setLoading(true);
 
-      // Request contacts permission
+      // Web platformunda mock data kullan
+      if (Platform.OS === 'web') {
+        Alert.alert(
+          'Web Test Modu',
+          'Web tarayıcısında gerçek rehber erişimi yok. Örnek verilerle test yapılacak. Gerçek cihazda tam işlevsellik sağlanır.',
+          [
+            { text: 'Vazgeç', style: 'cancel', onPress: () => setLoading(false) },
+            {
+              text: 'Test Yap',
+              onPress: async () => {
+                try {
+                  // Mock contacts data for web testing
+                  const mockContacts = [
+                    {
+                      name: 'Ahmet Yılmaz',
+                      phone_numbers: ['+90 555 111 2233'],
+                      emails: ['ahmet@example.com'],
+                    },
+                    {
+                      name: 'Ayşe Demir',
+                      phone_numbers: ['+90 555 444 5566', '+90 212 123 4567'],
+                      emails: ['ayse@example.com'],
+                    },
+                    {
+                      name: 'Mehmet Kaya',
+                      phone_numbers: ['+90 555 777 8899'],
+                      emails: [],
+                    },
+                    {
+                      name: 'Fatma Şahin',
+                      phone_numbers: ['+90 555 999 0011'],
+                      emails: ['fatma@example.com', 'fatma.work@company.com'],
+                    },
+                    {
+                      name: 'Can Öztürk',
+                      phone_numbers: ['+90 555 222 3344'],
+                      emails: ['can@example.com'],
+                    },
+                  ];
+
+                  // Create backup with mock data
+                  const contactsData = JSON.stringify({
+                    total_contacts: mockContacts.length,
+                    contacts: mockContacts,
+                    backup_date: new Date().toISOString(),
+                    platform: 'web_test',
+                    note: 'Bu örnek veridir. Gerçek cihazda gerçek rehber verileri kullanılır.',
+                  });
+
+                  const base64Data = btoa(contactsData);
+
+                  await backupAPI.create({
+                    user_id: user.id,
+                    file_name: `contacts_backup_web_test_${Date.now()}.json`,
+                    file_type: 'application/json',
+                    file_data: base64Data,
+                  });
+
+                  Alert.alert(
+                    'Test Başarılı! ✅',
+                    `${mockContacts.length} örnek kişi yedeklendi.\n\nGerçek mobil cihazda bu işlem telefonunuzdaki tüm kişileri yedekleyecektir.`
+                  );
+                } catch (error) {
+                  Alert.alert('Hata', 'Test yedeklemesi başarısız oldu');
+                } finally {
+                  setLoading(false);
+                }
+              },
+            },
+          ]
+        );
+        return;
+      }
+
+      // Mobile platform - use real contacts
       const { status } = await Contacts.requestPermissionsAsync();
       
       if (status !== 'granted') {
@@ -139,6 +213,7 @@ export default function Backup() {
           'İzin Gerekli',
           'Rehber erişimi için izin vermeniz gerekiyor.'
         );
+        setLoading(false);
         return;
       }
 
@@ -153,6 +228,7 @@ export default function Backup() {
 
       if (data.length === 0) {
         Alert.alert('Bilgi', 'Rehberinizde hiç kişi bulunamadı.');
+        setLoading(false);
         return;
       }
 
@@ -168,6 +244,7 @@ export default function Backup() {
         total_contacts: formattedContacts.length,
         contacts: formattedContacts,
         backup_date: new Date().toISOString(),
+        platform: Platform.OS,
       });
 
       const base64Data = btoa(contactsData);
