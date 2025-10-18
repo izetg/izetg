@@ -540,7 +540,7 @@ export default function Backup() {
                 ) : (
                   <>
                     <Ionicons name="cloud-upload" size={20} color="#ffffff" />
-                    <Text style={styles.primaryButtonText}>Yedekle</Text>
+                    <Text style={styles.primaryButtonText}>Backup</Text>
                   </>
                 )}
               </TouchableOpacity>
