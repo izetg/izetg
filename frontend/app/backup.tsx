@@ -106,8 +106,8 @@ export default function Backup() {
         }
 
         Alert.alert(
-          'Test Başarılı! ✅',
-          `${selectedFiles.length} örnek dosya yedeklendi.\n\nGerçek mobil cihazda bu işlem seçtiğiniz dosyaların gerçek içeriğini yedekleyecektir.`
+          'Test Successful! ✅',
+          `${selectedFiles.length} sample files backed up.\n\nOn real mobile device, this will backup the actual content of your selected files.`
         );
         setSelectedFiles([]);
         setLoading(false);
