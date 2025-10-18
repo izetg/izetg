@@ -292,7 +292,7 @@ export default function Backup() {
       });
 
       if (data.length === 0) {
-        Alert.alert('Bilgi', 'Rehberinizde hiç kişi bulunamadı.');
+        Alert.alert('Info', 'No contacts found in your phone.');
         setLoading(false);
         return;
       }
