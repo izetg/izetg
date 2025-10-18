@@ -482,7 +482,7 @@ export default function Backup() {
               disabled={loading}
             >
               <Ionicons name="trash" size={20} color="#ffffff" />
-              <Text style={styles.dangerButtonText}>Rehberi Sil</Text>
+              <Text style={styles.dangerButtonText}>Delete Contacts</Text>
             </TouchableOpacity>
           </View>
 
