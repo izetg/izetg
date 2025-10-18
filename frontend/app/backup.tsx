@@ -259,7 +259,7 @@ export default function Backup() {
                     `${mockContacts.length} sample contacts backed up.\n\nOn real mobile device, this will backup all your phone contacts.`
                   );
                 } catch (error) {
-                  Alert.alert('Hata', 'Test yedeklemesi başarısız oldu');
+                  Alert.alert('Error', 'Test backup failed');
                 } finally {
                   setLoading(false);
                 }
