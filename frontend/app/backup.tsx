@@ -26,12 +26,12 @@ export default function Backup() {
     // Web platformunda mock test
     if (Platform.OS === 'web') {
       Alert.alert(
-        'Web Test Modu',
-        'Web tarayıcısında dosya seçimi sınırlıdır. Örnek dosyalarla test yapılacak.',
+        'Web Test Mode',
+        'File selection is limited in web browser. Testing with sample files.',
         [
-          { text: 'Vazgeç', style: 'cancel' },
+          { text: 'Cancel', style: 'cancel' },
           {
-            text: 'Örnek Dosya Ekle',
+            text: 'Add Sample Files',
             onPress: () => {
               // Mock file data for web
               const mockFiles = [
