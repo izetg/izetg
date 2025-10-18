@@ -40,7 +40,7 @@ export default function Contacts() {
     if (!user) return;
 
     if (!name || !phone) {
-      Alert.alert('Hata', 'Lütfen en az ad ve telefon bilgisi girin');
+      Alert.alert('Error', 'Please enter at least name and phone');
       return;
     }
 
@@ -62,9 +62,9 @@ export default function Contacts() {
       setEmail('');
       setIsAdding(false);
 
-      Alert.alert('Başarılı', 'Kişi eklendi');
+      Alert.alert('Success', 'Contact added');
     } catch (error) {
-      Alert.alert('Hata', 'Kişi eklenemedi');
+      Alert.alert('Error', 'Could not add contact');
     }
   };
 
@@ -72,21 +72,21 @@ export default function Contacts() {
     if (!user) return;
 
     Alert.alert(
-      'Kişiyi Sil',
-      `${contact.name} adlı kişiyi silmek istediğinizden emin misiniz?`,
+      'Delete Contact',
+      `Are you sure you want to delete ${contact.name}?`,
       [
-        { text: 'Vazgeç', style: 'cancel' },
+        { text: 'Cancel', style: 'cancel' },
         {
-          text: 'Sil',
+          text: 'Delete',
           style: 'destructive',
           onPress: async () => {
             try {
               await contactsAPI.delete(user.id, contact.id);
               removeContact(contact.id);
               setContacts(contacts.filter((c) => c.id !== contact.id));
-              Alert.alert('Başarılı', 'Kişi silindi');
+              Alert.alert('Success', 'Contact deleted');
             } catch (error) {
-              Alert.alert('Hata', 'Kişi silinemedi');
+              Alert.alert('Error', 'Could not delete contact');
             }
           },
         },
