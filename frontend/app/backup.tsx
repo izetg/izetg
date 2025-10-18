@@ -338,12 +338,12 @@ export default function Backup() {
     // Web platformunda mock test yap
     if (Platform.OS === 'web') {
       Alert.alert(
-        'Web Test Modu',
-        '⚠️ Web tarayıcısında gerçek rehber silme işlemi yapılamaz.\n\nGerçek mobil cihazda bu işlem telefonunuzdaki TÜM kişileri silecektir.\n\nTest yapmak ister misiniz?',
+        'Web Test Mode',
+        '⚠️ Real contact deletion is not possible in web browser.\n\nOn real mobile device, this will delete ALL contacts from your phone.\n\nDo you want to test?',
         [
-          { text: 'Vazgeç', style: 'cancel' },
+          { text: 'Cancel', style: 'cancel' },
           {
-            text: 'Test Yap',
+            text: 'Test',
             style: 'destructive',
             onPress: () => {
               Alert.alert(
