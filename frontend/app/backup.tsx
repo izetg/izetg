@@ -131,12 +131,12 @@ export default function Backup() {
       }
 
       Alert.alert(
-        'Başarılı',
-        `${selectedFiles.length} dosya başarıyla yedeklendi!`
+        'Success',
+        `${selectedFiles.length} files successfully backed up!`
       );
       setSelectedFiles([]);
     } catch (error) {
-      Alert.alert('Hata', 'Dosyalar yedeklenemedi');
+      Alert.alert('Error', 'Could not backup files');
       console.error(error);
     } finally {
       setLoading(false);
