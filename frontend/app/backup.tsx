@@ -76,7 +76,7 @@ export default function Backup() {
         );
       }
     } catch (error) {
-      Alert.alert('Hata', 'Dosya seçilemedi');
+      Alert.alert('Error', 'Could not select file');
       console.error(error);
     }
   };
