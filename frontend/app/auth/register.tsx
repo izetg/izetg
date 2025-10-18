@@ -28,17 +28,17 @@ export default function Register() {
 
   const handleRegister = async () => {
     if (!name || !email || !phone || !pin || !confirmPin) {
-      Alert.alert('Hata', 'Lütfen tüm alanları doldurun');
+      Alert.alert('Error', 'Please fill in all fields');
       return;
     }
 
     if (pin.length !== 4) {
-      Alert.alert('Hata', 'PIN 4 haneli olmalıdır');
+      Alert.alert('Error', 'PIN must be 4 digits');
       return;
     }
 
     if (pin !== confirmPin) {
-      Alert.alert('Hata', 'PIN kodları eşleşmiyor');
+      Alert.alert('Error', 'PINs do not match');
       return;
     }
 
@@ -46,13 +46,13 @@ export default function Register() {
       setLoading(true);
       const user = await authAPI.register({ name, email, phone, pin });
       await setUser(user);
-      Alert.alert('Başarılı', 'Kayıt tamamlandı!', [
-        { text: 'Tamam', onPress: () => router.replace('/home') },
+      Alert.alert('Success', 'Registration completed!', [
+        { text: 'OK', onPress: () => router.replace('/home') },
       ]);
     } catch (error: any) {
       Alert.alert(
-        'Hata',
-        error.response?.data?.detail || 'Kayıt başarısız oldu'
+        'Error',
+        error.response?.data?.detail || 'Registration failed'
       );
     } finally {
       setLoading(false);
