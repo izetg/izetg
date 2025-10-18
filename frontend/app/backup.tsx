@@ -387,7 +387,7 @@ export default function Backup() {
               });
 
               if (data.length === 0) {
-                Alert.alert('Bilgi', 'Silinecek kişi bulunamadı.');
+                Alert.alert('Info', 'No contacts to delete.');
                 return;
               }
 
