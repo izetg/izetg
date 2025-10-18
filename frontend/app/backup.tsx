@@ -209,29 +209,29 @@ export default function Backup() {
                   // Mock contacts data for web testing
                   const mockContacts = [
                     {
-                      name: 'Ahmet Yılmaz',
-                      phone_numbers: ['+90 555 111 2233'],
-                      emails: ['ahmet@example.com'],
+                      name: 'John Smith',
+                      phone_numbers: ['+1 555 111 2233'],
+                      emails: ['john@example.com'],
                     },
                     {
-                      name: 'Ayşe Demir',
-                      phone_numbers: ['+90 555 444 5566', '+90 212 123 4567'],
-                      emails: ['ayse@example.com'],
+                      name: 'Sarah Johnson',
+                      phone_numbers: ['+1 555 444 5566', '+1 212 123 4567'],
+                      emails: ['sarah@example.com'],
                     },
                     {
-                      name: 'Mehmet Kaya',
-                      phone_numbers: ['+90 555 777 8899'],
+                      name: 'Michael Brown',
+                      phone_numbers: ['+1 555 777 8899'],
                       emails: [],
                     },
                     {
-                      name: 'Fatma Şahin',
-                      phone_numbers: ['+90 555 999 0011'],
-                      emails: ['fatma@example.com', 'fatma.work@company.com'],
+                      name: 'Emily Davis',
+                      phone_numbers: ['+1 555 999 0011'],
+                      emails: ['emily@example.com', 'emily.work@company.com'],
                     },
                     {
-                      name: 'Can Öztürk',
-                      phone_numbers: ['+90 555 222 3344'],
-                      emails: ['can@example.com'],
+                      name: 'David Wilson',
+                      phone_numbers: ['+1 555 222 3344'],
+                      emails: ['david@example.com'],
                     },
                   ];
 
