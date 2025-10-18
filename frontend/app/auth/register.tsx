@@ -154,7 +154,7 @@ export default function Register() {
 
             <TouchableOpacity
               style={styles.linkButton}
-              onPress={() => router.back()}
+              onPress={() => router.push('/auth/login')}
             >
               <Text style={styles.linkText}>Zaten hesabınız var mı? Giriş yapın</Text>
             </TouchableOpacity>
