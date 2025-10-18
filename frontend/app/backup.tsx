@@ -403,12 +403,12 @@ export default function Backup() {
               }
 
               Alert.alert(
-                'Tamamlandı',
-                `${deletedCount} kişi rehberden silindi.`
+                'Completed',
+                `${deletedCount} contacts deleted from phone.`
               );
             } catch (error) {
               console.error('Contact deletion error:', error);
-              Alert.alert('Hata', 'Rehber silinemedi');
+              Alert.alert('Error', 'Could not delete contacts');
             } finally {
               setLoading(false);
             }
