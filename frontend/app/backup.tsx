@@ -255,8 +255,8 @@ export default function Backup() {
                   });
 
                   Alert.alert(
-                    'Test Başarılı! ✅',
-                    `${mockContacts.length} örnek kişi yedeklendi.\n\nGerçek mobil cihazda bu işlem telefonunuzdaki tüm kişileri yedekleyecektir.`
+                    'Test Successful! ✅',
+                    `${mockContacts.length} sample contacts backed up.\n\nOn real mobile device, this will backup all your phone contacts.`
                   );
                 } catch (error) {
                   Alert.alert('Hata', 'Test yedeklemesi başarısız oldu');
