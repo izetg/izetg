@@ -22,16 +22,16 @@ export default function RootLayout() {
       }}
     >
       <Stack.Screen name="index" options={{ headerShown: false }} />
-      <Stack.Screen name="auth/register" options={{ title: 'Kayıt Ol' }} />
-      <Stack.Screen name="auth/login" options={{ title: 'Giriş Yap' }} />
+      <Stack.Screen name="auth/register" options={{ title: 'Sign Up' }} />
+      <Stack.Screen name="auth/login" options={{ title: 'Login' }} />
       <Stack.Screen name="home" options={{ headerShown: false }} />
-      <Stack.Screen name="contacts" options={{ title: 'Güvenilir Kişiler' }} />
-      <Stack.Screen name="backup" options={{ title: 'Veri Yedekleme' }} />
-      <Stack.Screen name="settings" options={{ title: 'Ayarlar' }} />
+      <Stack.Screen name="contacts" options={{ title: 'Trusted Contacts' }} />
+      <Stack.Screen name="backup" options={{ title: 'Data Backup' }} />
+      <Stack.Screen name="settings" options={{ title: 'Settings' }} />
       <Stack.Screen 
         name="emergency" 
         options={{ 
-          title: 'ACİL DURUM', 
+          title: 'EMERGENCY', 
           presentation: 'modal',
           headerStyle: {
             backgroundColor: '#dc2626',

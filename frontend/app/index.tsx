@@ -21,16 +21,16 @@ export default function Index() {
           <Ionicons name="shield-checkmark" size={80} color="#ef4444" />
         </View>
         
-        <Text style={styles.title}>Hayat Koruma</Text>
+        <Text style={styles.title}>Life Guard</Text>
         <Text style={styles.subtitle}>
-          Acil durumlarda verilerinizi korur ve sevdiklerinize ulaşır
+          Protects your data and reaches your loved ones in emergencies
         </Text>
 
         <View style={styles.featureContainer}>
-          <FeatureItem icon="alert-circle" text="Otomatik Tehlike Algılama" />
-          <FeatureItem icon="cloud-upload" text="Güvenli Bulut Yedekleme" />
-          <FeatureItem icon="people" text="Güvenilir Kişilere Bildirim" />
-          <FeatureItem icon="lock-closed" text="Veri Güvenliği" />
+          <FeatureItem icon="alert-circle" text="Automatic Threat Detection" />
+          <FeatureItem icon="cloud-upload" text="Secure Cloud Backup" />
+          <FeatureItem icon="people" text="Trusted Contact Notification" />
+          <FeatureItem icon="lock-closed" text="Data Security" />
         </View>
 
         <View style={styles.buttonContainer}>
@@ -38,14 +38,14 @@ export default function Index() {
             style={styles.primaryButton}
             onPress={() => router.push('/auth/register')}
           >
-            <Text style={styles.primaryButtonText}>Kayıt Ol</Text>
+            <Text style={styles.primaryButtonText}>Sign Up</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.secondaryButton}
             onPress={() => router.push('/auth/login')}
           >
-            <Text style={styles.secondaryButtonText}>Giriş Yap</Text>
+            <Text style={styles.secondaryButtonText}>Login</Text>
           </TouchableOpacity>
         </View>
       </View>
