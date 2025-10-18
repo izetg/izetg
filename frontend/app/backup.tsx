@@ -454,10 +454,10 @@ export default function Backup() {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Ionicons name="people" size={24} color="#ef4444" />
-            <Text style={styles.sectionTitle}>Rehber Yedekleme</Text>
+            <Text style={styles.sectionTitle}>Contacts Backup</Text>
           </View>
           <Text style={styles.sectionDescription}>
-            Telefonunuzdaki tüm kişileri güvenli bulut depolamaya yedekleyin.
+            Back up all contacts from your phone to secure cloud storage.
           </Text>
 
           <View style={styles.buttonGroup}>
