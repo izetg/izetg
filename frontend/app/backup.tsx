@@ -507,7 +507,7 @@ export default function Backup() {
           {selectedFiles.length > 0 && (
             <View style={styles.selectedFiles}>
               <Text style={styles.selectedFilesTitle}>
-                Seçili Dosyalar ({selectedFiles.length}):
+                Selected Files ({selectedFiles.length}):
               </Text>
               {selectedFiles.map((file, index) => (
                 <View key={index} style={styles.fileItem}>
