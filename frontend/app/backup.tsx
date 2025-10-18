@@ -71,8 +71,8 @@ export default function Backup() {
       if (!result.canceled && result.assets) {
         setSelectedFiles(result.assets);
         Alert.alert(
-          'Dosyalar Seçildi',
-          `${result.assets.length} dosya seçildi. Yedeklemeye hazır.`
+          'Files Selected',
+          `${result.assets.length} files selected. Ready for backup.`
         );
       }
     } catch (error) {
