@@ -83,7 +83,7 @@ export default function Backup() {
 
   const handleBackupFiles = async () => {
     if (!user || selectedFiles.length === 0) {
-      Alert.alert('Hata', 'Lütfen önce dosya seçin');
+      Alert.alert('Error', 'Please select files first');
       return;
     }
 
