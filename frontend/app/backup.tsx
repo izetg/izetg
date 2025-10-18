@@ -471,7 +471,7 @@ export default function Backup() {
               ) : (
                 <>
                   <Ionicons name="cloud-upload" size={20} color="#ffffff" />
-                  <Text style={styles.primaryButtonText}>Rehberi Yedekle</Text>
+                  <Text style={styles.primaryButtonText}>Backup Contacts</Text>
                 </>
               )}
             </TouchableOpacity>
