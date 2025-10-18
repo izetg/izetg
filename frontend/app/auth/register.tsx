@@ -69,31 +69,31 @@ export default function Register() {
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
         >
-          <Text style={styles.title}>Hesap Oluştur</Text>
+          <Text style={styles.title}>Create Account</Text>
           <Text style={styles.subtitle}>
-            Acil durumlarda sizi koruyacak hesabınızı oluşturun
+            Create your account to protect you in emergencies
           </Text>
 
           <View style={styles.form}>
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>Ad Soyad</Text>
+              <Text style={styles.label}>Full Name</Text>
               <TextInput
                 style={styles.input}
                 value={name}
                 onChangeText={setName}
-                placeholder="Adınız ve soyadınız"
+                placeholder="Your full name"
                 placeholderTextColor="#6b7280"
                 autoCapitalize="words"
               />
             </View>
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>E-posta</Text>
+              <Text style={styles.label}>Email</Text>
               <TextInput
                 style={styles.input}
                 value={email}
                 onChangeText={setEmail}
-                placeholder="ornek@email.com"
+                placeholder="example@email.com"
                 placeholderTextColor="#6b7280"
                 keyboardType="email-address"
                 autoCapitalize="none"
@@ -101,19 +101,19 @@ export default function Register() {
             </View>
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>Telefon</Text>
+              <Text style={styles.label}>Phone</Text>
               <TextInput
                 style={styles.input}
                 value={phone}
                 onChangeText={setPhone}
-                placeholder="+90 555 123 45 67"
+                placeholder="+1 555 123 4567"
                 placeholderTextColor="#6b7280"
                 keyboardType="phone-pad"
               />
             </View>
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>PIN (4 Haneli)</Text>
+              <Text style={styles.label}>PIN (4 Digits)</Text>
               <TextInput
                 style={styles.input}
                 value={pin}
@@ -127,7 +127,7 @@ export default function Register() {
             </View>
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>PIN Tekrar</Text>
+              <Text style={styles.label}>Confirm PIN</Text>
               <TextInput
                 style={styles.input}
                 value={confirmPin}
@@ -148,7 +148,7 @@ export default function Register() {
               {loading ? (
                 <ActivityIndicator color="#ffffff" />
               ) : (
-                <Text style={styles.buttonText}>Kayıt Ol</Text>
+                <Text style={styles.buttonText}>Sign Up</Text>
               )}
             </TouchableOpacity>
 
@@ -156,7 +156,7 @@ export default function Register() {
               style={styles.linkButton}
               onPress={() => router.push('/auth/login')}
             >
-              <Text style={styles.linkText}>Zaten hesabınız var mı? Giriş yapın</Text>
+              <Text style={styles.linkText}>Already have an account? Login</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>
