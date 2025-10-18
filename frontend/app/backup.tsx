@@ -23,6 +23,44 @@ export default function Backup() {
   const [selectedFiles, setSelectedFiles] = useState<any[]>([]);
 
   const handlePickDocuments = async () => {
+    // Web platformunda mock test
+    if (Platform.OS === 'web') {
+      Alert.alert(
+        'Web Test Modu',
+        'Web tarayıcısında dosya seçimi sınırlıdır. Örnek dosyalarla test yapılacak.',
+        [
+          { text: 'Vazgeç', style: 'cancel' },
+          {
+            text: 'Örnek Dosya Ekle',
+            onPress: () => {
+              // Mock file data for web
+              const mockFiles = [
+                {
+                  name: 'önemli_notlar.txt',
+                  mimeType: 'text/plain',
+                  uri: 'mock://file1',
+                  size: 1024,
+                },
+                {
+                  name: 'belgeler.pdf',
+                  mimeType: 'application/pdf',
+                  uri: 'mock://file2',
+                  size: 2048,
+                },
+              ];
+              setSelectedFiles(mockFiles);
+              Alert.alert(
+                'Örnek Dosyalar Eklendi',
+                `${mockFiles.length} örnek dosya seçildi. "Yedekle" butonuna basarak test edebilirsiniz.`
+              );
+            },
+          },
+        ]
+      );
+      return;
+    }
+
+    // Mobile platform - real file picker
     try {
       const result = await DocumentPicker.getDocumentAsync({
         type: '*/*',
