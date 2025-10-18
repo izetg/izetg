@@ -115,22 +115,22 @@ export default function Emergency() {
               style={styles.icon}
             />
 
-            <Text style={styles.title}>ACİL DURUM PROTOKOLÜ</Text>
+            <Text style={styles.title}>EMERGENCY PROTOCOL</Text>
             <Text style={styles.description}>
-              Acil durum protokolü başlatılıyor...
+              Emergency protocol is starting...
             </Text>
 
             <View style={styles.infoBox}>
-              <Text style={styles.infoText}>• Güvenilir kişiler bilgilendirilecek</Text>
-              <Text style={styles.infoText}>• Konumunuz paylaşılacak</Text>
-              <Text style={styles.infoText}>• Verileriniz yedeklenecek</Text>
+              <Text style={styles.infoText}>• Trusted contacts will be notified</Text>
+              <Text style={styles.infoText}>• Your location will be shared</Text>
+              <Text style={styles.infoText}>• Your data will be backed up</Text>
             </View>
 
             <TouchableOpacity
               style={styles.cancelButton}
               onPress={handleCancel}
             >
-              <Text style={styles.cancelButtonText}>İPTAL ET</Text>
+              <Text style={styles.cancelButtonText}>CANCEL</Text>
             </TouchableOpacity>
           </>
         ) : (
