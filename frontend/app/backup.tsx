@@ -269,6 +269,29 @@ export default function Backup() {
   };
 
   const handleDeleteContacts = async () => {
+    // Web platformunda mock test yap
+    if (Platform.OS === 'web') {
+      Alert.alert(
+        'Web Test Modu',
+        '⚠️ Web tarayıcısında gerçek rehber silme işlemi yapılamaz.\n\nGerçek mobil cihazda bu işlem telefonunuzdaki TÜM kişileri silecektir.\n\nTest yapmak ister misiniz?',
+        [
+          { text: 'Vazgeç', style: 'cancel' },
+          {
+            text: 'Test Yap',
+            style: 'destructive',
+            onPress: () => {
+              Alert.alert(
+                'Test Başarılı! ✅',
+                'Web test modu: Rehber silme işlemi simüle edildi.\n\nGerçek mobil cihazda bu işlem telefonunuzdaki tüm kişileri silecektir.\n\n⚠️ Gerçek cihazda kullanırken dikkatli olun!'
+              );
+            },
+          },
+        ]
+      );
+      return;
+    }
+
+    // Mobile platform - real contact deletion
     Alert.alert(
       'Rehberi Sil',
       '⚠️ DİKKAT: Bu işlem telefonunuzdaki TÜM rehber kişilerini silecektir. Bu işlem geri alınamaz!\n\nDevam etmek istediğinizden emin misiniz?',
