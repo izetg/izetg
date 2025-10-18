@@ -14,7 +14,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useUserStore } from '../store/userStore';
 import { backupAPI } from '../services/api';
 import * as DocumentPicker from 'expo-document-picker';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 import * as Contacts from 'expo-contacts';
 
 export default function Backup() {
