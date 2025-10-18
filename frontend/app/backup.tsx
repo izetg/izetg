@@ -50,8 +50,8 @@ export default function Backup() {
               ];
               setSelectedFiles(mockFiles);
               Alert.alert(
-                'Örnek Dosyalar Eklendi',
-                `${mockFiles.length} örnek dosya seçildi. "Yedekle" butonuna basarak test edebilirsiniz.`
+                'Sample Files Added',
+                `${mockFiles.length} sample files selected. You can test by pressing the "Backup" button.`
               );
             },
           },
