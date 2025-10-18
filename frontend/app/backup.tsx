@@ -554,7 +554,7 @@ export default function Backup() {
           <View style={styles.infoContent}>
             <Text style={styles.infoTitle}>Automatic Backup</Text>
             <Text style={styles.infoText}>
-              When an emergency is triggered, all your selected files will be automatically backed up and stored securely.
+              When emergency is triggered, all your selected files will be automatically backed up and stored securely.
             </Text>
           </View>
         </View>
