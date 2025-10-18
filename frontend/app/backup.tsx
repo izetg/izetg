@@ -457,7 +457,7 @@ export default function Backup() {
             <Text style={styles.sectionTitle}>Contacts Backup</Text>
           </View>
           <Text style={styles.sectionDescription}>
-            Back up all contacts from your phone to secure cloud storage.
+            Backup all contacts from your phone to secure cloud storage.
           </Text>
 
           <View style={styles.buttonGroup}>
