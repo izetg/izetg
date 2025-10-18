@@ -198,12 +198,12 @@ export default function Backup() {
       // Web platformunda mock data kullan
       if (Platform.OS === 'web') {
         Alert.alert(
-          'Web Test Modu',
-          'Web tarayıcısında gerçek rehber erişimi yok. Örnek verilerle test yapılacak. Gerçek cihazda tam işlevsellik sağlanır.',
+          'Web Test Mode',
+          'Real contact access is not available in web browser. Testing with sample data. Full functionality on real device.',
           [
-            { text: 'Vazgeç', style: 'cancel', onPress: () => setLoading(false) },
+            { text: 'Cancel', style: 'cancel', onPress: () => setLoading(false) },
             {
-              text: 'Test Yap',
+              text: 'Test',
               onPress: async () => {
                 try {
                   // Mock contacts data for web testing
