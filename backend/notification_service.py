@@ -108,33 +108,33 @@ class NotificationService:
         if location:
             lat = location.get('latitude', 'N/A')
             lon = location.get('longitude', 'N/A')
-            location_str = f"\nKonum: https://maps.google.com/?q={lat},{lon}"
+            location_str = f"\nLocation: https://maps.google.com/?q={lat},{lon}"
         
         # SMS message (shorter for SMS)
-        sms_message = f"🚨 ACİL DURUM!\n\n{user_name} acil durum sinyali gönderdi!{location_str}\n\nLütfen derhal kontrol edin."
+        sms_message = f"🚨 EMERGENCY ALERT!\n\n{user_name} triggered an emergency signal!{location_str}\n\nPlease check immediately."
         
         # Email HTML content (more detailed)
-        email_subject = f"🚨 Acil Durum Bildirimi - {user_name}"
+        email_subject = f"🚨 Emergency Alert - {user_name}"
         email_html = f"""
         <html>
         <body style="font-family: Arial, sans-serif; padding: 20px; background-color: #f5f5f5;">
             <div style="max-width: 600px; margin: 0 auto; background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
                 <div style="background-color: #dc2626; color: white; padding: 20px; border-radius: 5px; text-align: center;">
-                    <h1 style="margin: 0;">🚨 ACİL DURUM BİLDİRİMİ</h1>
+                    <h1 style="margin: 0;">🚨 EMERGENCY ALERT</h1>
                 </div>
                 
                 <div style="padding: 20px 0;">
-                    <h2 style="color: #333;">Sevgili Güvenilir Kişi,</h2>
+                    <h2 style="color: #333;">Dear Trusted Contact,</h2>
                     
                     <p style="font-size: 16px; line-height: 1.6; color: #555;">
-                        <strong>{user_name}</strong> acil durum protokolünü tetikledi. Bu, hayati bir durum olabilir ve acil müdahaleniz gerekebilir.
+                        <strong>{user_name}</strong> has triggered the emergency protocol. This may be a life-threatening situation requiring immediate attention.
                     </p>
                     
                     <div style="background-color: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; margin: 20px 0;">
-                        <p style="margin: 0; font-weight: bold; color: #92400e;">Acil Durum Detayları:</p>
+                        <p style="margin: 0; font-weight: bold; color: #92400e;">Emergency Details:</p>
                         <p style="margin: 10px 0 0 0; color: #78350f;">
-                            <strong>Tetikleme Tipi:</strong> {"Manuel" if emergency_type == "manual" else "Otomatik (Sensör)"}<br>
-                            <strong>Zaman:</strong> Az önce
+                            <strong>Trigger Type:</strong> {"Manual" if emergency_type == "manual" else "Automatic (Sensor)"}<br>
+                            <strong>Time:</strong> Just now
                         </p>
                     </div>
         """
@@ -142,13 +142,13 @@ class NotificationService:
         if location:
             email_html += f"""
                     <div style="background-color: #dbeafe; border-left: 4px solid #3b82f6; padding: 15px; margin: 20px 0;">
-                        <p style="margin: 0; font-weight: bold; color: #1e40af;">Konum Bilgisi:</p>
+                        <p style="margin: 0; font-weight: bold; color: #1e40af;">Location Information:</p>
                         <p style="margin: 10px 0 0 0; color: #1e3a8a;">
-                            <strong>Enlem:</strong> {location.get('latitude', 'N/A')}<br>
-                            <strong>Boylam:</strong> {location.get('longitude', 'N/A')}<br>
+                            <strong>Latitude:</strong> {location.get('latitude', 'N/A')}<br>
+                            <strong>Longitude:</strong> {location.get('longitude', 'N/A')}<br>
                             <a href="https://maps.google.com/?q={location.get('latitude', 0)},{location.get('longitude', 0)}" 
                                style="display: inline-block; margin-top: 10px; padding: 10px 20px; background-color: #3b82f6; color: white; text-decoration: none; border-radius: 5px;">
-                                📍 Haritada Görüntüle
+                                📍 View on Map
                             </a>
                         </p>
                     </div>
@@ -156,15 +156,15 @@ class NotificationService:
         
         email_html += """
                     <div style="margin-top: 30px; padding: 20px; background-color: #fee2e2; border-radius: 5px;">
-                        <p style="margin: 0; font-weight: bold; color: #991b1b;">ÖNEMLİ:</p>
+                        <p style="margin: 0; font-weight: bold; color: #991b1b;">IMPORTANT:</p>
                         <p style="margin: 10px 0 0 0; color: #7f1d1d;">
-                            Lütfen mümkün olan en kısa sürede <strong>{user_name}</strong> ile iletişime geçin. 
-                            Eğer ulaşamazsanız, gerekli acil servisleri arayın.
+                            Please contact <strong>{user_name}</strong> as soon as possible. 
+                            If you cannot reach them, call emergency services immediately.
                         </p>
                     </div>
                     
                     <div style="margin-top: 30px; text-align: center; color: #6b7280; font-size: 14px;">
-                        <p>Bu bildirim Hayat Koruma Uygulaması tarafından otomatik olarak gönderilmiştir.</p>
+                        <p>This notification was sent automatically by Life Guard App.</p>
                     </div>
                 </div>
             </div>
