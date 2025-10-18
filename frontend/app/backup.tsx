@@ -359,12 +359,12 @@ export default function Backup() {
 
     // Mobile platform - real contact deletion
     Alert.alert(
-      'Rehberi Sil',
-      '⚠️ DİKKAT: Bu işlem telefonunuzdaki TÜM rehber kişilerini silecektir. Bu işlem geri alınamaz!\n\nDevam etmek istediğinizden emin misiniz?',
+      'Delete Contacts',
+      '⚠️ WARNING: This will delete ALL contacts from your phone. This action cannot be undone!\n\nAre you sure you want to continue?',
       [
-        { text: 'Vazgeç', style: 'cancel' },
+        { text: 'Cancel', style: 'cancel' },
         {
-          text: 'Evet, Sil',
+          text: 'Yes, Delete',
           style: 'destructive',
           onPress: async () => {
             try {
