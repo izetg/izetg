@@ -78,7 +78,7 @@ export default function Home() {
   };
 
   const handleLogout = () => {
-    Alert.alert(''Çıkış', 'Hesabınızdan çıkış yapmak istiyor musunuz?', [
+    Alert.alert('Çıkış', 'Hesabınızdan çıkış yapmak istiyor musunuz?', [
       { text: 'Vazgeç', style: 'cancel' },
       {
         text: 'Çıkış Yap',
