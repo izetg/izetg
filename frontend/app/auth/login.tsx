@@ -100,7 +100,7 @@ export default function Login() {
 
             <TouchableOpacity
               style={styles.linkButton}
-              onPress={() => router.back()}
+              onPress={() => router.push('/auth/register')}
             >
               <Text style={styles.linkText}>Hesabınız yok mu? Kayıt olun</Text>
             </TouchableOpacity>
