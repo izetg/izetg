@@ -489,7 +489,7 @@ export default function Backup() {
           <View style={styles.warningBox}>
             <Ionicons name="warning" size={20} color="#f59e0b" />
             <Text style={styles.warningText}>
-              Rehber silme işlemi geri alınamaz. Önce yedekleme yapmanız önerilir.
+              Contact deletion cannot be undone. It is recommended to backup first.
             </Text>
           </View>
         </View>
