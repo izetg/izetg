@@ -299,7 +299,7 @@ export default function Backup() {
 
       // Format contacts for backup
       const formattedContacts = data.map((contact) => ({
-        name: contact.name || 'İsimsiz',
+        name: contact.name || 'Unnamed',
         phone_numbers: contact.phoneNumbers?.map((p) => p.number) || [],
         emails: contact.emails?.map((e) => e.email) || [],
       }));
