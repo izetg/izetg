@@ -283,6 +283,50 @@ export default function Backup() {
           </TouchableOpacity>
         </View>
 
+        {/* Contacts Backup */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Ionicons name="people" size={24} color="#ef4444" />
+            <Text style={styles.sectionTitle}>Rehber Yedekleme</Text>
+          </View>
+          <Text style={styles.sectionDescription}>
+            Telefonunuzdaki tüm kişileri güvenli bulut depolamaya yedekleyin.
+          </Text>
+
+          <View style={styles.buttonGroup}>
+            <TouchableOpacity
+              style={styles.primaryButton}
+              onPress={handleBackupContacts}
+              disabled={loading}
+            >
+              {loading ? (
+                <ActivityIndicator color="#ffffff" />
+              ) : (
+                <>
+                  <Ionicons name="cloud-upload" size={20} color="#ffffff" />
+                  <Text style={styles.primaryButtonText}>Rehberi Yedekle</Text>
+                </>
+              )}
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.dangerButton}
+              onPress={handleDeleteContacts}
+              disabled={loading}
+            >
+              <Ionicons name="trash" size={20} color="#ffffff" />
+              <Text style={styles.dangerButtonText}>Rehberi Sil</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.warningBox}>
+            <Ionicons name="warning" size={20} color="#f59e0b" />
+            <Text style={styles.warningText}>
+              Rehber silme işlemi geri alınamaz. Önce yedekleme yapmanız önerilir.
+            </Text>
+          </View>
+        </View>
+
         {/* File Backup */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
