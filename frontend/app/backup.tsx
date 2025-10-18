@@ -104,7 +104,8 @@ export default function Backup() {
                 backup_date: new Date().toISOString(),
               });
 
-              const base64Data = btoa(userData);
+              // Unicode-safe base64 encoding
+              const base64Data = btoa(unescape(encodeURIComponent(userData)));
 
               await backupAPI.create({
                 user_id: user.id,
