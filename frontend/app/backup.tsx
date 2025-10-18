@@ -180,7 +180,8 @@ export default function Backup() {
                     note: 'Bu örnek veridir. Gerçek cihazda gerçek rehber verileri kullanılır.',
                   });
 
-                  const base64Data = btoa(contactsData);
+                  // Unicode-safe base64 encoding
+                  const base64Data = btoa(unescape(encodeURIComponent(contactsData)));
 
                   await backupAPI.create({
                     user_id: user.id,
