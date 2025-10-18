@@ -347,8 +347,8 @@ export default function Backup() {
             style: 'destructive',
             onPress: () => {
               Alert.alert(
-                'Test Başarılı! ✅',
-                'Web test modu: Rehber silme işlemi simüle edildi.\n\nGerçek mobil cihazda bu işlem telefonunuzdaki tüm kişileri silecektir.\n\n⚠️ Gerçek cihazda kullanırken dikkatli olun!'
+                'Test Successful! ✅',
+                'Web test mode: Contact deletion simulated.\n\nOn real mobile device, this will delete all contacts from your phone.\n\n⚠️ Be careful when using on real device!'
               );
             },
           },
