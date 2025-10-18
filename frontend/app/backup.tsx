@@ -124,6 +124,133 @@ export default function Backup() {
     );
   };
 
+  const handleBackupContacts = async () => {
+    if (!user) return;
+
+    try {
+      setLoading(true);
+
+      // Request contacts permission
+      const { status } = await Contacts.requestPermissionsAsync();
+      
+      if (status !== 'granted') {
+        Alert.alert(
+          'İzin Gerekli',
+          'Rehber erişimi için izin vermeniz gerekiyor.'
+        );
+        return;
+      }
+
+      // Get all contacts
+      const { data } = await Contacts.getContactsAsync({
+        fields: [
+          Contacts.Fields.Name,
+          Contacts.Fields.PhoneNumbers,
+          Contacts.Fields.Emails,
+        ],
+      });
+
+      if (data.length === 0) {
+        Alert.alert('Bilgi', 'Rehberinizde hiç kişi bulunamadı.');
+        return;
+      }
+
+      // Format contacts for backup
+      const formattedContacts = data.map((contact) => ({
+        name: contact.name || 'İsimsiz',
+        phone_numbers: contact.phoneNumbers?.map((p) => p.number) || [],
+        emails: contact.emails?.map((e) => e.email) || [],
+      }));
+
+      // Create backup
+      const contactsData = JSON.stringify({
+        total_contacts: formattedContacts.length,
+        contacts: formattedContacts,
+        backup_date: new Date().toISOString(),
+      });
+
+      const base64Data = btoa(contactsData);
+
+      await backupAPI.create({
+        user_id: user.id,
+        file_name: `contacts_backup_${Date.now()}.json`,
+        file_type: 'application/json',
+        file_data: base64Data,
+      });
+
+      Alert.alert(
+        'Başarılı',
+        `${formattedContacts.length} kişi başarıyla yedeklendi!`
+      );
+    } catch (error) {
+      console.error('Contact backup error:', error);
+      Alert.alert('Hata', 'Rehber yedeklenemedi');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDeleteContacts = async () => {
+    Alert.alert(
+      'Rehberi Sil',
+      '⚠️ DİKKAT: Bu işlem telefonunuzdaki TÜM rehber kişilerini silecektir. Bu işlem geri alınamaz!\n\nDevam etmek istediğinizden emin misiniz?',
+      [
+        { text: 'Vazgeç', style: 'cancel' },
+        {
+          text: 'Evet, Sil',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              setLoading(true);
+
+              // Request contacts permission
+              const { status } = await Contacts.requestPermissionsAsync();
+              
+              if (status !== 'granted') {
+                Alert.alert(
+                  'İzin Gerekli',
+                  'Rehber erişimi için izin vermeniz gerekiyor.'
+                );
+                return;
+              }
+
+              // Get all contacts
+              const { data } = await Contacts.getContactsAsync({
+                fields: [Contacts.Fields.ID],
+              });
+
+              if (data.length === 0) {
+                Alert.alert('Bilgi', 'Silinecek kişi bulunamadı.');
+                return;
+              }
+
+              // Delete all contacts one by one
+              let deletedCount = 0;
+              for (const contact of data) {
+                try {
+                  await Contacts.removeContactAsync(contact.id);
+                  deletedCount++;
+                } catch (error) {
+                  console.error('Failed to delete contact:', contact.id);
+                }
+              }
+
+              Alert.alert(
+                'Tamamlandı',
+                `${deletedCount} kişi rehberden silindi.`
+              );
+            } catch (error) {
+              console.error('Contact deletion error:', error);
+              Alert.alert('Hata', 'Rehber silinemedi');
+            } finally {
+              setLoading(false);
+            }
+          },
+        },
+      ]
+    );
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
