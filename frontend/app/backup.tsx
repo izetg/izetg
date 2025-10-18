@@ -498,10 +498,10 @@ export default function Backup() {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Ionicons name="document" size={24} color="#ef4444" />
-            <Text style={styles.sectionTitle}>Dosya Yedekleme</Text>
+            <Text style={styles.sectionTitle}>File Backup</Text>
           </View>
           <Text style={styles.sectionDescription}>
-            Telefonunuzdaki önemli dosyaları seçin ve yedekleyin.
+            Select and backup important files from your phone.
           </Text>
 
           {selectedFiles.length > 0 && (
