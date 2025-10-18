@@ -36,13 +36,13 @@ export default function Backup() {
               // Mock file data for web
               const mockFiles = [
                 {
-                  name: 'önemli_notlar.txt',
+                  name: 'important_notes.txt',
                   mimeType: 'text/plain',
                   uri: 'mock://file1',
                   size: 1024,
                 },
                 {
-                  name: 'belgeler.pdf',
+                  name: 'documents.pdf',
                   mimeType: 'application/pdf',
                   uri: 'mock://file2',
                   size: 2048,
