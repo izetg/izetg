@@ -129,15 +129,31 @@ export default function Backup() {
     }
 
     try {
+      // Note: DocumentPicker on some Android versions doesn't support true multiple selection
+      // We'll call it repeatedly to allow selecting multiple files
       const result = await DocumentPicker.getDocumentAsync({
         type: '*/*',
-        multiple: true,
         copyToCacheDirectory: true,
       });
 
       if (!result.canceled && result.assets) {
-        setSelectedFiles([...selectedFiles, ...result.assets]);
-        Alert.alert('Success', `${result.assets.length} file(s) selected!`);
+        // Check file size (max 10MB per file to avoid MongoDB limit)
+        const maxSize = 10 * 1024 * 1024; // 10MB
+        const validFiles = result.assets.filter(asset => {
+          if (asset.size && asset.size > maxSize) {
+            Alert.alert('File Too Large', `${asset.name} is too large (max 10MB per file)`);
+            return false;
+          }
+          return true;
+        });
+
+        if (validFiles.length > 0) {
+          setSelectedFiles([...selectedFiles, ...validFiles]);
+          Alert.alert(
+            'Success',
+            `${validFiles.length} file(s) added!\n\nTip: Click "Select Files" again to add more files.`
+          );
+        }
       }
     } catch (error) {
       Alert.alert('Error', 'Could not select file');
