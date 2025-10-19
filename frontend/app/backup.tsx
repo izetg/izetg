@@ -25,7 +25,87 @@ export default function Backup() {
   const [selectedFiles, setSelectedFiles] = useState<any[]>([]);
 
   const handlePickDocuments = async () => {
-    // Mock test on web platform
+    // Show picker options
+    Alert.alert(
+      'Select Backup Type',
+      'Choose what you want to backup:',
+      [
+        {
+          text: 'Photos & Videos (Multiple)',
+          onPress: () => handlePickImages(),
+        },
+        {
+          text: 'Documents & Files',
+          onPress: () => handlePickFiles(),
+        },
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+      ]
+    );
+  };
+
+  const handlePickImages = async () => {
+    if (Platform.OS === 'web') {
+      Alert.alert(
+        'Web Test Mode',
+        'Multiple image selection not available in web. Testing with sample images.',
+        [
+          { text: 'Cancel', style: 'cancel' },
+          {
+            text: 'Add Sample Images',
+            onPress: () => {
+              const mockImages = [
+                { name: 'photo_1.jpg', mimeType: 'image/jpeg', uri: 'mock://img1', size: 2048 },
+                { name: 'photo_2.jpg', mimeType: 'image/jpeg', uri: 'mock://img2', size: 1850 },
+                { name: 'photo_3.png', mimeType: 'image/png', uri: 'mock://img3', size: 3200 },
+                { name: 'video_1.mp4', mimeType: 'video/mp4', uri: 'mock://vid1', size: 5120 },
+              ];
+              setSelectedFiles([...selectedFiles, ...mockImages]);
+              Alert.alert('Success', `${mockImages.length} sample images added!`);
+            },
+          },
+        ]
+      );
+      return;
+    }
+
+    try {
+      // Request permissions
+      const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      
+      if (status !== 'granted') {
+        Alert.alert('Permission Required', 'Media library access is required to select photos.');
+        return;
+      }
+
+      // Launch image picker with multiple selection
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.All,
+        allowsMultipleSelection: true,
+        quality: 0.8,
+        selectionLimit: 20, // Max 20 images at once
+      });
+
+      if (!result.canceled && result.assets) {
+        const newFiles = result.assets.map((asset, index) => ({
+          name: asset.fileName || `media_${Date.now()}_${index}.${asset.type === 'video' ? 'mp4' : 'jpg'}`,
+          mimeType: asset.type === 'video' ? 'video/mp4' : 'image/jpeg',
+          uri: asset.uri,
+          size: asset.fileSize || 0,
+        }));
+        
+        setSelectedFiles([...selectedFiles, ...newFiles]);
+        Alert.alert('Success', `${newFiles.length} photo(s) selected!`);
+      }
+    } catch (error) {
+      Alert.alert('Error', 'Could not select images');
+      console.error(error);
+    }
+  };
+
+  const handlePickFiles = async () => {
     if (Platform.OS === 'web') {
       Alert.alert(
         'Web Test Mode',
@@ -35,26 +115,12 @@ export default function Backup() {
           {
             text: 'Add Sample Files',
             onPress: () => {
-              // Mock file data for web
               const mockFiles = [
-                {
-                  name: 'important_notes.txt',
-                  mimeType: 'text/plain',
-                  uri: 'mock://file1',
-                  size: 1024,
-                },
-                {
-                  name: 'documents.pdf',
-                  mimeType: 'application/pdf',
-                  uri: 'mock://file2',
-                  size: 2048,
-                },
+                { name: 'important_notes.txt', mimeType: 'text/plain', uri: 'mock://file1', size: 1024 },
+                { name: 'documents.pdf', mimeType: 'application/pdf', uri: 'mock://file2', size: 2048 },
               ];
-              setSelectedFiles(mockFiles);
-              Alert.alert(
-                'Sample Files Added',
-                `${mockFiles.length} sample files selected. You can test by pressing the "Backup" button.`
-              );
+              setSelectedFiles([...selectedFiles, ...mockFiles]);
+              Alert.alert('Success', `${mockFiles.length} sample files added!`);
             },
           },
         ]
@@ -62,7 +128,6 @@ export default function Backup() {
       return;
     }
 
-    // Mobile platform - real file picker
     try {
       const result = await DocumentPicker.getDocumentAsync({
         type: '*/*',
@@ -71,16 +136,33 @@ export default function Backup() {
       });
 
       if (!result.canceled && result.assets) {
-        setSelectedFiles(result.assets);
-        Alert.alert(
-          'Files Selected',
-          `${result.assets.length} files selected. Ready for backup.`
-        );
+        setSelectedFiles([...selectedFiles, ...result.assets]);
+        Alert.alert('Success', `${result.assets.length} file(s) selected!`);
       }
     } catch (error) {
       Alert.alert('Error', 'Could not select file');
       console.error(error);
     }
+  };
+
+  const handleRemoveFile = (index: number) => {
+    const newFiles = selectedFiles.filter((_, i) => i !== index);
+    setSelectedFiles(newFiles);
+  };
+
+  const handleClearAllFiles = () => {
+    Alert.alert(
+      'Clear All',
+      'Remove all selected files?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Clear',
+          style: 'destructive',
+          onPress: () => setSelectedFiles([]),
+        },
+      ]
+    );
   };
 
   const handleBackupFiles = async () => {
