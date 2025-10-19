@@ -214,27 +214,67 @@ export default function Backup() {
         return;
       }
 
-      // Mobile platform - real file backup
-      for (const file of selectedFiles) {
-        // Read file as base64
-        const base64 = await FileSystem.readAsStringAsync(file.uri, {
-          encoding: 'base64',
-        });
+      // Mobile platform - real file backup with size check
+      const maxSize = 10 * 1024 * 1024; // 10MB limit per file
+      let successCount = 0;
+      let errorCount = 0;
+      const errors: string[] = [];
 
-        // Upload to backend
-        await backupAPI.create({
-          user_id: user.id,
-          file_name: file.name,
-          file_type: file.mimeType || 'application/octet-stream',
-          file_data: base64,
-        });
+      for (const file of selectedFiles) {
+        try {
+          // Check file size
+          if (file.size && file.size > maxSize) {
+            errors.push(`${file.name}: File too large (max 10MB)`);
+            errorCount++;
+            continue;
+          }
+
+          // Read file as base64
+          const base64 = await FileSystem.readAsStringAsync(file.uri, {
+            encoding: 'base64',
+          });
+
+          // Double-check base64 size (roughly file size * 1.37)
+          const estimatedSize = base64.length;
+          if (estimatedSize > 12 * 1024 * 1024) {
+            errors.push(`${file.name}: Encoded data too large`);
+            errorCount++;
+            continue;
+          }
+
+          // Upload to backend
+          await backupAPI.create({
+            user_id: user.id,
+            file_name: file.name,
+            file_type: file.mimeType || 'application/octet-stream',
+            file_data: base64,
+          });
+
+          successCount++;
+        } catch (error) {
+          console.error(`Failed to backup ${file.name}:`, error);
+          errors.push(`${file.name}: ${error instanceof Error ? error.message : 'Unknown error'}`);
+          errorCount++;
+        }
       }
 
-      Alert.alert(
-        'Success',
-        `${selectedFiles.length} files successfully backed up!`
-      );
-      setSelectedFiles([]);
+      // Show results
+      if (successCount > 0 && errorCount === 0) {
+        Alert.alert('Success', `${successCount} file(s) successfully backed up!`);
+        setSelectedFiles([]);
+      } else if (successCount > 0 && errorCount > 0) {
+        Alert.alert(
+          'Partial Success',
+          `${successCount} file(s) backed up successfully.\n${errorCount} file(s) failed:\n\n${errors.slice(0, 3).join('\n')}${errors.length > 3 ? '\n...' : ''}`
+        );
+        // Remove only successful files
+        setSelectedFiles(selectedFiles.slice(successCount));
+      } else {
+        Alert.alert(
+          'Backup Failed',
+          `Could not backup files:\n\n${errors.slice(0, 3).join('\n')}${errors.length > 3 ? '\n...' : ''}\n\nTip: Try smaller files (max 10MB each)`
+        );
+      }
     } catch (error) {
       Alert.alert('Error', 'Could not backup files');
       console.error(error);
