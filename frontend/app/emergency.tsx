@@ -72,7 +72,13 @@ export default function Emergency() {
         [
           {
             text: 'Tamam',
-            onPress: () => router.back(),
+            onPress: () => {
+              if (router.canGoBack()) {
+                router.back();
+              } else {
+                router.replace('/home');
+              }
+            },
           },
         ]
       );
