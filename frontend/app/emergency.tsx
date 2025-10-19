@@ -67,11 +67,11 @@ export default function Emergency() {
       });
 
       Alert.alert(
-        'Acil Durum Başlatıldı',
-        'Güvenilir kişilerinize bildirim gönderildi. Verileriniz yedeklendi.',
+        'Emergency Started',
+        'Trusted contacts have been notified. Your data has been backed up.',
         [
           {
-            text: 'Tamam',
+            text: 'OK',
             onPress: () => {
               if (router.canGoBack()) {
                 router.back();
