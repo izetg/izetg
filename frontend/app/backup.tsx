@@ -747,17 +747,39 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 16,
     marginBottom: 16,
+    maxHeight: 200,
+  },
+  selectedFilesHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
   },
   selectedFilesTitle: {
     fontSize: 14,
     fontWeight: '600',
     color: '#d1d5db',
-    marginBottom: 12,
+  },
+  clearAllText: {
+    fontSize: 14,
+    color: '#ef4444',
+    fontWeight: '600',
+  },
+  fileList: {
+    maxHeight: 150,
   },
   fileItem: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: '#1f2937',
+  },
+  fileInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
     gap: 8,
   },
   fileName: {
