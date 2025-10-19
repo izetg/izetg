@@ -25,9 +25,27 @@ export default function RootLayout() {
       <Stack.Screen name="auth/register" options={{ title: 'Sign Up' }} />
       <Stack.Screen name="auth/login" options={{ title: 'Login' }} />
       <Stack.Screen name="home" options={{ headerShown: false }} />
-      <Stack.Screen name="contacts" options={{ title: 'Trusted Contacts' }} />
-      <Stack.Screen name="backup" options={{ title: 'Data Backup' }} />
-      <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+      <Stack.Screen 
+        name="contacts" 
+        options={{ 
+          title: 'Trusted Contacts',
+          headerBackTitle: 'Back',
+        }} 
+      />
+      <Stack.Screen 
+        name="backup" 
+        options={{ 
+          title: 'Data Backup',
+          headerBackTitle: 'Back',
+        }} 
+      />
+      <Stack.Screen 
+        name="settings" 
+        options={{ 
+          title: 'Settings',
+          headerBackTitle: 'Back',
+        }} 
+      />
       <Stack.Screen 
         name="emergency" 
         options={{ 
