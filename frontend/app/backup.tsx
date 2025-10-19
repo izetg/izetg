@@ -16,6 +16,8 @@ import { backupAPI } from '../services/api';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Contacts from 'expo-contacts';
+import * as ImagePicker from 'expo-image-picker';
+import * as MediaLibrary from 'expo-media-library';
 
 export default function Backup() {
   const { user } = useUserStore();
