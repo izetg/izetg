@@ -590,17 +590,38 @@ export default function Backup() {
 
           {selectedFiles.length > 0 && (
             <View style={styles.selectedFiles}>
-              <Text style={styles.selectedFilesTitle}>
-                Selected Files ({selectedFiles.length}):
-              </Text>
-              {selectedFiles.map((file, index) => (
-                <View key={index} style={styles.fileItem}>
-                  <Ionicons name="document-text" size={20} color="#9ca3af" />
-                  <Text style={styles.fileName} numberOfLines={1}>
-                    {file.name}
-                  </Text>
-                </View>
-              ))}
+              <View style={styles.selectedFilesHeader}>
+                <Text style={styles.selectedFilesTitle}>
+                  Selected Files ({selectedFiles.length}):
+                </Text>
+                <TouchableOpacity onPress={handleClearAllFiles}>
+                  <Text style={styles.clearAllText}>Clear All</Text>
+                </TouchableOpacity>
+              </View>
+              <ScrollView style={styles.fileList} nestedScrollEnabled>
+                {selectedFiles.map((file, index) => (
+                  <View key={index} style={styles.fileItem}>
+                    <View style={styles.fileInfo}>
+                      <Ionicons 
+                        name={
+                          file.mimeType?.includes('image') ? 'image' :
+                          file.mimeType?.includes('video') ? 'videocam' :
+                          file.mimeType?.includes('pdf') ? 'document-text' :
+                          'document'
+                        } 
+                        size={20} 
+                        color="#ef4444" 
+                      />
+                      <Text style={styles.fileName} numberOfLines={1}>
+                        {file.name}
+                      </Text>
+                    </View>
+                    <TouchableOpacity onPress={() => handleRemoveFile(index)}>
+                      <Ionicons name="close-circle" size={24} color="#6b7280" />
+                    </TouchableOpacity>
+                  </View>
+                ))}
+              </ScrollView>
             </View>
           )}
 
