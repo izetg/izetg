@@ -92,7 +92,13 @@ export default function Emergency() {
         { text: 'Hayır', style: 'cancel' },
         {
           text: 'Evet, İptal Et',
-          onPress: () => router.back(),
+          onPress: () => {
+            if (router.canGoBack()) {
+              router.back();
+            } else {
+              router.replace('/home');
+            }
+          },
         },
       ]
     );
