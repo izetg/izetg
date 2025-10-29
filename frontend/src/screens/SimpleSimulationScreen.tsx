@@ -228,7 +228,7 @@ function SimPanel() {
   const disabled = mode !== 'sim';
 
   return (
-    <View style={{ opacity: disabled ? 0.4 : 1 }}>
+    <View style={[styles.simPanel, disabled && styles.simPanelDisabled]}>
       <Text style={[styles.sectionTitle, { color: theme.text }]}>Simulation Events</Text>
       <View style={styles.simButtons}>
         <Pressable
