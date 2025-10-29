@@ -25,6 +25,7 @@ import { TargetFile } from '../types';
 import SettingsScreen from './SettingsScreen';
 import LogScreen from './LogScreen';
 import SimulationScreen from './SimulationScreen';
+import SimpleSimulationScreen from './SimpleSimulationScreen';
 
 const HomeScreen: React.FC = () => {
   const { settings } = useSettings();
@@ -36,6 +37,7 @@ const HomeScreen: React.FC = () => {
   const [showSettings, setShowSettings] = useState(false);
   const [showLogs, setShowLogs] = useState(false);
   const [showSimulation, setShowSimulation] = useState(false);
+  const [showSimpleTest, setShowSimpleTest] = useState(false);
   const triggerEngineRef = useRef<TriggerEngine | null>(null);
 
   const theme = colors.dark;
