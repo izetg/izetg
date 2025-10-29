@@ -214,11 +214,12 @@ export class TriggerEngine {
   }
 
   /**
-   * Get time since start (for debounce visualization)
+   * Get remaining arming time in ms (LIVE mode only)
    */
-  getTimeSinceStart(): number {
-    if (!this.state.startTime) return 0;
-    return Date.now() - this.state.startTime;
+  getRemainingArmingTime(): number {
+    if (this.mode !== 'LIVE') return 0;
+    const remaining = this.state.armingUntilMs - Date.now();
+    return Math.max(0, remaining);
   }
 
   /**
