@@ -45,6 +45,27 @@ const HomeScreen: React.FC = () => {
     checkSensor();
   }, []);
 
+  // CRITICAL: Stop live detection when entering simulation
+  const handleOpenSimulation = (): void => {
+    if (isDetecting) {
+      console.log('[NAVIGATION] Pausing live detection for simulation');
+      stopAccelerometer();
+      // Keep isDetecting true so we can resume later
+    }
+    setShowSimulation(true);
+  };
+
+  // Resume live detection when closing simulation
+  const handleCloseSimulation = (): void => {
+    setShowSimulation(false);
+    if (isDetecting && triggerEngineRef.current) {
+      console.log('[NAVIGATION] Resuming live detection');
+      startAccelerometer((data) => {
+        triggerEngineRef.current?.processReading(data);
+      });
+    }
+  };
+
   const checkSensor = async (): Promise<void> => {
     const available = await isAccelerometerAvailable();
     setSensorAvailable(available);
