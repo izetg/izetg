@@ -158,7 +158,7 @@ const HomeScreen: React.FC = () => {
         await addLog({
           timestamp: Date.now(),
           type: 'TRIGGER',
-          detail: result.reason || 'Fall/impact detected',
+          detail: `[source=live] ${result.reason || 'Fall/impact detected'}`,
         });
 
         if (settings.autoPanicOnTrigger) {
