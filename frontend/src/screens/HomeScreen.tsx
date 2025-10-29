@@ -322,6 +322,14 @@ const HomeScreen: React.FC = () => {
             <MaterialIcons name="science" size={32} color={theme.warning} />
             <Text style={[styles.gridButtonText, { color: theme.text }]}>Simulation</Text>
           </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[styles.gridButton, { backgroundColor: theme.card, borderColor: theme.border }]}
+            onPress={() => setShowSimpleTest(true)}
+          >
+            <MaterialIcons name="bug-report" size={32} color={theme.success} />
+            <Text style={[styles.gridButtonText, { color: theme.text }]}>Simple Test</Text>
+          </TouchableOpacity>
         </View>
       </ScrollView>
 
@@ -335,6 +343,10 @@ const HomeScreen: React.FC = () => {
 
       <Modal visible={showSimulation} animationType="slide" presentationStyle="pageSheet">
         <SimulationScreen onClose={handleCloseSimulation} />
+      </Modal>
+
+      <Modal visible={showSimpleTest} animationType="slide" presentationStyle="pageSheet">
+        <SimpleSimulationScreen onClose={() => setShowSimpleTest(false)} />
       </Modal>
     </SafeAreaView>
   );
