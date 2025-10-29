@@ -46,10 +46,10 @@ const SimulationScreen: React.FC<SimulationScreenProps> = ({ onClose }) => {
     try {
       console.log(`[SIMULATION] Starting: ${scenario.name}`);
       
-      // Create engine in SIMULATION mode
+      // Create engine in SIMULATION mode (armingUntilMs = 0)
       const engine = new TriggerEngine(settings.triggerConfig, undefined, 'SIMULATION');
       
-      // Run simulation - this explicitly calls processReading
+      // Run simulation
       const simResult = runSimulation(scenario, (data) => {
         const result = engine.processReading(data);
         return {
@@ -69,19 +69,23 @@ const SimulationScreen: React.FC<SimulationScreenProps> = ({ onClose }) => {
       
       setResult(resultData);
       
+      // Log with source=simulation
       await addLog({ 
         timestamp: Date.now(), 
         type: 'SIMULATION', 
-        detail: `${scenario.name}: ${simResult.triggered ? 'TRIGGERED' : 'NOT TRIGGERED'} (mode=SIMULATION)` 
+        detail: `[source=simulation] ${scenario.name}: ${simResult.triggered ? 'TRIGGERED' : 'NOT TRIGGERED'}` 
       });
       
       const expected = getExpectedResult(scenario.id);
       const actual = simResult.triggered ? 'TRIGGER' : 'NO TRIGGER';
       const passed = expected === actual;
       
+      // Show latency in alert if triggered
+      const latencyInfo = simResult.triggerTime ? `\nLatency: ${simResult.triggerTime}ms` : '';
+      
       Alert.alert(
         passed ? 'Test Passed ✓' : 'Test Failed ✗', 
-        `Expected: ${expected}\nActual: ${actual}\n\n${resultData.details}`
+        `Expected: ${expected}\nActual: ${actual}${latencyInfo}\n\n${resultData.details}`
       );
       
       console.log(`[SIMULATION] Completed: ${passed ? 'PASS' : 'FAIL'}`);
