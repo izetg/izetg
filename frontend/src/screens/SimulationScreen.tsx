@@ -30,22 +30,53 @@ const SimulationScreen: React.FC<SimulationScreenProps> = ({ onClose }) => {
   const handleRunSimulation = async (scenario: SimulationScenario): Promise<void> => {
     setRunning(true);
     setSelectedScenario(scenario);
+    setResult(null);
+    
     try {
-      const engine = new TriggerEngine(settings.triggerConfig);
-      const simResult = runSimulation(scenario, (data) => engine.processReading(data));
+      console.log(`[SIMULATION] Starting: ${scenario.name}`);
+      
+      // Create engine in SIMULATION mode
+      const engine = new TriggerEngine(settings.triggerConfig, undefined, 'SIMULATION');
+      
+      // Run simulation - this explicitly calls processReading
+      const simResult = runSimulation(scenario, (data) => {
+        const result = engine.processReading(data);
+        return {
+          triggered: result.triggered,
+          reason: result.reason,
+        };
+      });
+      
       const resultData: SimulationResult = {
         triggered: simResult.triggered,
         triggerTime: simResult.triggerTime || undefined,
         threshold: { freeFallG: settings.triggerConfig.freeFallG, impactG: settings.triggerConfig.impactG },
-        details: simResult.triggered ? `Triggered at ${simResult.triggerTime}ms` : 'No trigger detected',
+        details: simResult.triggered 
+          ? `Triggered at ${simResult.triggerTime}ms` 
+          : simResult.readings[simResult.readings.length - 1]?.reason || 'No trigger detected',
       };
+      
       setResult(resultData);
-      await addLog({ timestamp: Date.now(), type: 'SIMULATION', detail: `${scenario.name}: ${simResult.triggered ? 'TRIGGERED' : 'NOT TRIGGERED'}` });
+      
+      await addLog({ 
+        timestamp: Date.now(), 
+        type: 'SIMULATION', 
+        detail: `${scenario.name}: ${simResult.triggered ? 'TRIGGERED' : 'NOT TRIGGERED'} (mode=SIMULATION)` 
+      });
+      
       const expected = getExpectedResult(scenario.id);
       const actual = simResult.triggered ? 'TRIGGER' : 'NO TRIGGER';
-      Alert.alert(expected === actual ? 'Test Passed ✓' : 'Test Failed ✗', `Expected: ${expected}\nActual: ${actual}\n\n${resultData.details}`);
+      const passed = expected === actual;
+      
+      Alert.alert(
+        passed ? 'Test Passed ✓' : 'Test Failed ✗', 
+        `Expected: ${expected}\nActual: ${actual}\n\n${resultData.details}`
+      );
+      
+      console.log(`[SIMULATION] Completed: ${passed ? 'PASS' : 'FAIL'}`);
     } catch (error) {
       Alert.alert('Error', `Simulation failed: ${error}`);
+      console.error('[SIMULATION] Error:', error);
     } finally {
       setRunning(false);
     }
