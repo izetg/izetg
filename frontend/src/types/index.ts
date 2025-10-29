@@ -14,6 +14,19 @@ export interface TriggerConfig {
   freeFallG: number;
   impactG: number;
   windowMs: number;
+  freeFallMinDuration?: number;
+  cooldownMs?: number;
+  debounceMs?: number;
+  orientationDelta?: number;
+}
+
+export interface TriggerResult {
+  triggered: boolean;
+  timestamp: number;
+  mode: 'LIVE' | 'SIMULATION';
+  reason: string;
+  peakFreeFallG: number | null;
+  peakImpactG: number | null;
 }
 
 export interface TargetFile {
