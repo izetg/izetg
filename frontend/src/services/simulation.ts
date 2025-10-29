@@ -133,9 +133,11 @@ export const runSimulation = (
 
     readings.push({
       ...data,
-      triggered: didTrigger,
+      triggered: result.triggered,
+      reason: result.reason,
     });
   }
 
+  console.log(`[SIMULATION] Completed: ${triggered ? 'TRIGGERED' : 'NO TRIGGER'}`);
   return { triggered, triggerTime, readings };
 };
