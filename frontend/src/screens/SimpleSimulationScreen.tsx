@@ -326,7 +326,7 @@ export default function SimpleSimulationScreen({ onClose }: SimpleSimulationScre
             <MaterialIcons name="close" size={28} color={theme.text} />
           </TouchableOpacity>
           <Text style={[styles.headerTitle, { color: theme.text }]}>Simple Test</Text>
-          <View style={{ width: 28 }} />
+          <View style={styles.headerSpacer} />
         </View>
 
         <ScrollView contentContainerStyle={styles.content}>
