@@ -130,14 +130,14 @@ const HomeScreen: React.FC = () => {
     }
 
     try {
-      const engine = new TriggerEngine(settings.triggerConfig, async () => {
-        console.log('TRIGGER ACTIVATED!');
+      const engine = new TriggerEngine(settings.triggerConfig, async (result) => {
+        console.log('[LIVE] TRIGGER ACTIVATED!', result.reason);
         stopDetection();
         
         await addLog({
           timestamp: Date.now(),
           type: 'TRIGGER',
-          detail: 'Fall/impact detected',
+          detail: result.reason || 'Fall/impact detected',
         });
 
         if (settings.autoPanicOnTrigger) {
@@ -145,14 +145,14 @@ const HomeScreen: React.FC = () => {
         } else {
           Alert.alert(
             'Trigger Detected!',
-            'Fall/impact detected. Wipe data now?',
+            `Fall/impact detected.\n\n${result.reason}\n\nWipe data now?`,
             [
               { text: 'Cancel', style: 'cancel' },
               { text: 'Wipe', style: 'destructive', onPress: handlePanicWipe },
             ]
           );
         }
-      });
+      }, 'LIVE');
 
       triggerEngineRef.current = engine;
 
@@ -165,10 +165,10 @@ const HomeScreen: React.FC = () => {
       await addLog({
         timestamp: Date.now(),
         type: 'DETECTION_START',
-        detail: 'Fall detection started',
+        detail: 'Fall detection started (LIVE mode)',
       });
 
-      Alert.alert('Detection Started', 'Monitoring for falls/impacts');
+      Alert.alert('Detection Started', 'Monitoring for falls/impacts\n\nDebounce: 1.5s active to prevent false triggers');
     } catch (error) {
       Alert.alert('Error', `Failed to start detection: ${error}`);
     }
