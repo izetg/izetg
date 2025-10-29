@@ -68,39 +68,33 @@ export class TriggerEngine {
    * Reset trigger state
    */
   reset(): void {
+    const armingUntilMs = this.mode === 'LIVE' ? Date.now() + this.config.debounceMs : 0;
+    
     this.state = {
       isInFreeFall: false,
       freeFallStartTime: null,
       freeFallDuration: 0,
       triggered: false,
       lastTriggerTime: null,
-      startTime: Date.now(),
+      armingUntilMs,
       peakFreeFallG: null,
       peakImpactG: null,
     };
   }
 
   /**
-   * Set detection mode
+   * Set detection mode and reset arming
    */
   setMode(mode: DetectionMode): void {
     this.mode = mode;
-  }
-
-  /**
-   * Check if in debounce period
-   */
-  private isInDebounce(timestamp: number): boolean {
-    if (!this.state.startTime) return false;
-    return (timestamp - this.state.startTime) < this.config.debounceMs;
-  }
-
-  /**
-   * Check if in cooldown period
-   */
-  private isInCooldown(timestamp: number): boolean {
-    if (!this.state.lastTriggerTime) return false;
-    return (timestamp - this.state.lastTriggerTime) < this.config.cooldownMs;
+    const armingUntilMs = mode === 'LIVE' ? Date.now() + this.config.debounceMs : 0;
+    this.state.armingUntilMs = armingUntilMs;
+    
+    if (mode === 'LIVE') {
+      console.log(`[LIVE] Mode set, arming until ${this.config.debounceMs}ms`);
+    } else {
+      console.log('[SIMULATION] Mode set, no arming');
+    }
   }
 
   /**
@@ -108,6 +102,7 @@ export class TriggerEngine {
    * Returns TriggerResult with detailed decision
    */
   processReading(data: AccelerometerData): TriggerResult {
+    const now = Date.now();
     const { g, timestamp } = data;
     const { freeFallG, impactG, windowMs, freeFallMinDuration } = this.config;
 
@@ -120,15 +115,17 @@ export class TriggerEngine {
       peakImpactG: this.state.peakImpactG,
     };
 
-    // Check debounce period (first 1500ms after start)
-    if (this.isInDebounce(timestamp)) {
-      result.reason = `IGNORED: Debounce period (${Math.round((timestamp - (this.state.startTime || 0)))}ms < ${this.config.debounceMs}ms)`;
+    // CRITICAL: Only check arming in LIVE mode
+    if (this.mode === 'LIVE' && now < this.state.armingUntilMs) {
+      const remaining = this.state.armingUntilMs - now;
+      result.reason = `IGNORED: Arming/debounce (${remaining}ms remaining)`;
       return result;
     }
 
     // Check cooldown period
-    if (this.isInCooldown(timestamp)) {
-      result.reason = `IGNORED: Cooldown active (${Math.round((timestamp - (this.state.lastTriggerTime || 0)))}ms < ${this.config.cooldownMs}ms)`;
+    if (this.state.lastTriggerTime && (now - this.state.lastTriggerTime) < this.config.cooldownMs) {
+      const elapsed = now - this.state.lastTriggerTime;
+      result.reason = `IGNORED: Cooldown active (${elapsed}ms < ${this.config.cooldownMs}ms)`;
       return result;
     }
 
