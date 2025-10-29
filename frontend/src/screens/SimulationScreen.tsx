@@ -23,6 +23,17 @@ const SimulationScreen: React.FC<SimulationScreenProps> = ({ onClose }) => {
   const [running, setRunning] = useState(false);
   const theme = colors.dark;
 
+  // CRITICAL: Log when screen opens to verify no auto-trigger
+  React.useEffect(() => {
+    console.log('[SIMULATION SCREEN] Opened - NO auto-trigger, waiting for user action');
+    // Reset any previous results
+    setResult(null);
+    setSelectedScenario(null);
+    return () => {
+      console.log('[SIMULATION SCREEN] Closed');
+    };
+  }, []);
+
   const getExpectedResult = (id: string): 'TRIGGER' | 'NO TRIGGER' => {
     return (id === 'drop-impact' || id === 'sudden-stop') ? 'TRIGGER' : 'NO TRIGGER';
   };
