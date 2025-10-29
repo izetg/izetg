@@ -98,7 +98,9 @@ const SimulationScreen: React.FC<SimulationScreenProps> = ({ onClose }) => {
       <View style={styles.header}>
         <TouchableOpacity onPress={onClose}><MaterialIcons name="close" size={28} color={theme.text} /></TouchableOpacity>
         <Text style={[styles.title, { color: theme.text }]}>Simulation</Text>
-        <View style={{ width: 36 }} />
+        <View style={styles.statusBadge}>
+          <Text style={styles.statusText}>SAFE</Text>
+        </View>
       </View>
 
       <ScrollView contentContainerStyle={styles.scroll}>
@@ -106,14 +108,24 @@ const SimulationScreen: React.FC<SimulationScreenProps> = ({ onClose }) => {
           <MaterialIcons name="info-outline" size={24} color={theme.secondary} />
           <View style={{ flex: 1, marginLeft: spacing.md }}>
             <Text style={[styles.infoTitle, { color: theme.text }]}>Deterministic Testing</Text>
-            <Text style={[styles.infoText, { color: theme.textSecondary }]}>Run predefined sensor sequences to test trigger logic without moving your device.</Text>
+            <Text style={[styles.infoText, { color: theme.textSecondary }]}>
+              Tests trigger logic without moving your device. Live sensors are PAUSED while in simulation mode.
+              Press "Run Test" to execute scenarios.
+            </Text>
           </View>
         </Card>
 
         <Card style={styles.card}>
           <Text style={[styles.cardTitle, { color: theme.text }]}>Current Thresholds</Text>
-          <Text style={[styles.threshold, { color: theme.textSecondary }]}>Free Fall: <Text style={{ color: theme.primary }}>{settings.triggerConfig.freeFallG.toFixed(2)}g</Text></Text>
-          <Text style={[styles.threshold, { color: theme.textSecondary }]}>Impact: <Text style={{ color: theme.primary }}>{settings.triggerConfig.impactG.toFixed(2)}g</Text></Text>
+          <Text style={[styles.threshold, { color: theme.textSecondary }]}>
+            Free Fall: <Text style={{ color: theme.primary }}>{settings.triggerConfig.freeFallG.toFixed(2)}g</Text> (min duration: 200ms)
+          </Text>
+          <Text style={[styles.threshold, { color: theme.textSecondary }]}>
+            Impact: <Text style={{ color: theme.primary }}>{settings.triggerConfig.impactG.toFixed(2)}g</Text> (window: 1500ms)
+          </Text>
+          <Text style={[styles.threshold, { color: theme.textSecondary }]}>
+            Debounce: <Text style={{ color: theme.warning }}>1500ms</Text> (no trigger in first 1.5s)
+          </Text>
         </Card>
 
         <Text style={[styles.section, { color: theme.text }]}>Test Scenarios</Text>
