@@ -390,6 +390,9 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '600',
   },
+  headerSpacer: {
+    width: 28,
+  },
   content: {
     padding: spacing.md,
     gap: spacing.md,
