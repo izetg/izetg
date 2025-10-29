@@ -315,7 +315,7 @@ const HomeScreen: React.FC = () => {
 
           <TouchableOpacity
             style={[styles.gridButton, { backgroundColor: theme.card, borderColor: theme.border }]}
-            onPress={() => setShowSimulation(true)}
+            onPress={handleOpenSimulation}
           >
             <MaterialIcons name="science" size={32} color={theme.warning} />
             <Text style={[styles.gridButtonText, { color: theme.text }]}>Simulation</Text>
@@ -332,7 +332,7 @@ const HomeScreen: React.FC = () => {
       </Modal>
 
       <Modal visible={showSimulation} animationType="slide" presentationStyle="pageSheet">
-        <SimulationScreen onClose={() => setShowSimulation(false)} />
+        <SimulationScreen onClose={handleCloseSimulation} />
       </Modal>
     </SafeAreaView>
   );
