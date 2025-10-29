@@ -159,6 +159,17 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.md, paddingVertical: spacing.md, borderBottomWidth: 1, borderBottomColor: '#3C3C3C' },
   title: { fontSize: 20, fontWeight: '600' },
+  statusBadge: { 
+    backgroundColor: '#4CAF50', 
+    paddingHorizontal: 12, 
+    paddingVertical: 4, 
+    borderRadius: 12 
+  },
+  statusText: { 
+    color: '#FFF', 
+    fontSize: 12, 
+    fontWeight: '700' 
+  },
   scroll: { padding: spacing.md },
   infoCard: { flexDirection: 'row', marginBottom: spacing.md, backgroundColor: 'rgba(66,165,245,0.1)' },
   infoTitle: { fontSize: 16, fontWeight: '600', marginBottom: spacing.xs },
