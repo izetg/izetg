@@ -186,10 +186,10 @@ const HomeScreen: React.FC = () => {
       await addLog({
         timestamp: Date.now(),
         type: 'DETECTION_START',
-        detail: 'Fall detection started (LIVE mode)',
+        detail: '[source=live] Fall detection started - arming for 1.5s',
       });
 
-      Alert.alert('Detection Started', 'Monitoring for falls/impacts\n\nDebounce: 1.5s active to prevent false triggers');
+      Alert.alert('Detection Started', 'Monitoring for falls/impacts\n\nArming: 1.5s (no trigger during this period)');
     } catch (error) {
       Alert.alert('Error', `Failed to start detection: ${error}`);
     }
