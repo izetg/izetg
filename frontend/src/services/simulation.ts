@@ -101,18 +101,21 @@ export const ALL_SCENARIOS: SimulationScenario[] = [
 /**
  * Simulate scenario with a trigger engine
  * Returns array of processed readings with trigger status
+ * NOTE: This only runs when explicitly called - does NOT affect live detection
  */
 export const runSimulation = (
   scenario: SimulationScenario,
-  processFn: (data: AccelerometerData) => boolean
+  processFn: (data: AccelerometerData) => { triggered: boolean; reason?: string }
 ): {
   triggered: boolean;
   triggerTime: number | null;
-  readings: Array<AccelerometerData & { triggered: boolean }>;
+  readings: Array<AccelerometerData & { triggered: boolean; reason?: string }>;
 } => {
   let triggered = false;
   let triggerTime: number | null = null;
-  const readings: Array<AccelerometerData & { triggered: boolean }> = [];
+  const readings: Array<AccelerometerData & { triggered: boolean; reason?: string }> = [];
+
+  console.log(`[SIMULATION] Starting scenario: ${scenario.name}`);
 
   for (const point of scenario.sequence) {
     const data: AccelerometerData = {
@@ -120,11 +123,12 @@ export const runSimulation = (
       timestamp: point.tMs,
     };
 
-    const didTrigger = processFn(data);
+    const result = processFn(data);
     
-    if (didTrigger && !triggered) {
+    if (result.triggered && !triggered) {
       triggered = true;
       triggerTime = point.tMs;
+      console.log(`[SIMULATION] Triggered at ${triggerTime}ms`);
     }
 
     readings.push({
