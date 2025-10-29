@@ -198,4 +198,27 @@ export class TriggerEngine {
   getState(): TriggerState {
     return { ...this.state };
   }
+
+  /**
+   * Get current mode
+   */
+  getMode(): DetectionMode {
+    return this.mode;
+  }
+
+  /**
+   * Get time since start (for debounce visualization)
+   */
+  getTimeSinceStart(): number {
+    if (!this.state.startTime) return 0;
+    return Date.now() - this.state.startTime;
+  }
+
+  /**
+   * Get time since last trigger (for cooldown visualization)
+   */
+  getTimeSinceLastTrigger(): number | null {
+    if (!this.state.lastTriggerTime) return null;
+    return Date.now() - this.state.lastTriggerTime;
+  }
 }
