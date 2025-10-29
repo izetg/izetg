@@ -427,6 +427,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: spacing.sm,
   },
+  simPanel: {
+    opacity: 1,
+  },
+  simPanelDisabled: {
+    opacity: 0.4,
+  },
   simButtons: {
     flexDirection: 'row',
     gap: spacing.sm,
