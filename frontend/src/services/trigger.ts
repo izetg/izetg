@@ -1,23 +1,49 @@
-import { TriggerConfig, AccelerometerData } from '../types';
+import { TriggerConfig, AccelerometerData, TriggerResult } from '../types';
+
+export type DetectionMode = 'LIVE' | 'SIMULATION';
 
 interface TriggerState {
   isInFreeFall: boolean;
   freeFallStartTime: number | null;
+  freeFallDuration: number;
   triggered: boolean;
+  lastTriggerTime: number | null;
+  startTime: number | null;
+  peakFreeFallG: number | null;
+  peakImpactG: number | null;
+}
+
+interface ExtendedTriggerConfig extends TriggerConfig {
+  freeFallMinDuration: number; // ms
+  cooldownMs: number; // ms after trigger before allowing next
+  debounceMs: number; // ms after start before accepting triggers
+  orientationDelta?: number; // degrees (optional)
 }
 
 export class TriggerEngine {
-  private config: TriggerConfig;
+  private config: ExtendedTriggerConfig;
   private state: TriggerState;
-  private onTrigger?: () => void;
+  private onTrigger?: (result: TriggerResult) => void;
+  private mode: DetectionMode;
 
-  constructor(config: TriggerConfig, onTrigger?: () => void) {
-    this.config = config;
+  constructor(config: TriggerConfig, onTrigger?: (result: TriggerResult) => void, mode: DetectionMode = 'LIVE') {
+    this.config = {
+      ...config,
+      freeFallMinDuration: 200,
+      cooldownMs: 3000,
+      debounceMs: 1500,
+    };
     this.onTrigger = onTrigger;
+    this.mode = mode;
     this.state = {
       isInFreeFall: false,
       freeFallStartTime: null,
+      freeFallDuration: 0,
       triggered: false,
+      lastTriggerTime: null,
+      startTime: Date.now(),
+      peakFreeFallG: null,
+      peakImpactG: null,
     };
   }
 
