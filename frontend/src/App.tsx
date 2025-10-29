@@ -1,10 +1,9 @@
 import React from 'react';
-import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { SettingsProvider } from './context/SettingsContext';
 import { LogProvider } from './context/LogContext';
-import HomeScreen from './screens/HomeScreen.tsx';
+import HomeScreen from './screens/HomeScreen';
 
 export default function App() {
   return (
