@@ -57,28 +57,65 @@ function useFallDetector(
   const WINDOW_MS = 2500; // Pattern search window
   const SAMPLE_MS = 50; // ~20Hz sampling
 
-  // Simulation triggers
+  // Helper: Inject sample for simulation
+  const injectSample = (mag: number) => {
+    liveWindowRef.current.push({ t: Date.now(), mag });
+    
+    // Check pattern immediately after injection
+    const cutoff = Date.now() - WINDOW_MS;
+    liveWindowRef.current = liveWindowRef.current.filter((d) => d.t >= cutoff);
+    
+    const hasPeak = liveWindowRef.current.some((d) => d.mag >= PEAK_G);
+    if (hasPeak) {
+      const since = Date.now() - CALM_MS;
+      const calmSlice = liveWindowRef.current.filter((d) => d.t >= since);
+      if (calmSlice.length > 3) {
+        const avg = calmSlice.reduce((s, d) => s + d.mag, 0) / calmSlice.length;
+        if (avg <= CALM_G) {
+          pushLog(`[SIM] Pattern matched: peak detected, then calm (avg=${avg.toFixed(3)}g)`);
+          setState('detected');
+          onDetect('sim_fall_pattern_matched');
+        }
+      }
+    }
+  };
+
+  // Simulation triggers - Pattern-based (realistic)
   const simFall = () => {
     setState('listening');
-    pushLog('[SIM] FALL event injected');
-    setTimeout(() => {
-      setState('detected');
-      onDetect('sim_fall_pattern_matched');
-    }, 300);
+    liveWindowRef.current = [];
+    pushLog('[SIM] FALL injected (impact+calm sequence)');
+    
+    // Inject realistic fall pattern: impact → calm period
+    injectSample(2.6); // Initial impact peak
+    setTimeout(() => injectSample(0.08), 100);  // Free fall starts
+    setTimeout(() => injectSample(0.10), 300);  // Free fall continues
+    setTimeout(() => injectSample(0.12), 500);  // Free fall continues
+    setTimeout(() => injectSample(0.09), 650);  // Still in free fall - should trigger
   };
 
   const simShake = () => {
     setState('listening');
-    pushLog('[SIM] SHAKE event injected');
+    liveWindowRef.current = [];
+    pushLog('[SIM] SHAKE injected (noise only - no calm period)');
+    
+    // Inject shake pattern: random moderate movements, no calm
+    for (let i = 0; i < 6; i++) {
+      setTimeout(() => injectSample(1.2 + Math.random() * 0.7), i * 70);
+    }
+    
+    // After shake sequence, mark as failed (no pattern match)
     setTimeout(() => {
       setState('failed');
-      onFail('sim_shake_not_fall');
-    }, 400);
+      onFail('sim_shake_not_fall_pattern');
+      pushLog('[SIM] No calm period detected - shake rejected');
+    }, 900);
   };
 
   const simCancel = () => {
     pushLog('[SIM] CANCEL - reset to idle');
     setState('idle');
+    liveWindowRef.current = [];
   };
 
   const handlers = useMemo(
