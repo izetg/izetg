@@ -8,16 +8,16 @@ interface TriggerState {
   freeFallDuration: number;
   triggered: boolean;
   lastTriggerTime: number | null;
-  startTime: number | null;
+  armingUntilMs: number;
   peakFreeFallG: number | null;
   peakImpactG: number | null;
 }
 
 interface ExtendedTriggerConfig extends TriggerConfig {
-  freeFallMinDuration: number; // ms
-  cooldownMs: number; // ms after trigger before allowing next
-  debounceMs: number; // ms after start before accepting triggers
-  orientationDelta?: number; // degrees (optional)
+  freeFallMinDuration: number;
+  cooldownMs: number;
+  debounceMs: number;
+  orientationDelta?: number;
 }
 
 export class TriggerEngine {
@@ -35,16 +35,26 @@ export class TriggerEngine {
     };
     this.onTrigger = onTrigger;
     this.mode = mode;
+    
+    // CRITICAL: Only arm in LIVE mode
+    const armingUntilMs = mode === 'LIVE' ? Date.now() + this.config.debounceMs : 0;
+    
     this.state = {
       isInFreeFall: false,
       freeFallStartTime: null,
       freeFallDuration: 0,
       triggered: false,
       lastTriggerTime: null,
-      startTime: Date.now(),
+      armingUntilMs,
       peakFreeFallG: null,
       peakImpactG: null,
     };
+    
+    if (mode === 'LIVE') {
+      console.log(`[LIVE] Arming until ${new Date(armingUntilMs).toISOString()} (${this.config.debounceMs}ms)`);
+    } else {
+      console.log('[SIMULATION] No arming - ready immediately');
+    }
   }
 
   /**
