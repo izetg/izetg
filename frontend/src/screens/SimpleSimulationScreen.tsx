@@ -49,6 +49,11 @@ function useFallDetector(
   const gotDataRef = useRef(false);
   const unsubRef = useRef<null | (() => void)>(null);
   const liveWindowRef = useRef<Array<{ t: number; mag: number }>>([]);
+  
+  // Sim detection lock and debounce
+  const simArmedRef = useRef(false);        // Only armed after FALL button in Sim Mode
+  const lastDetectAtRef = useRef(0);        // Debounce timestamp
+  const DETECT_DEBOUNCE_MS = 2000;          // 2 second debounce
 
   // Pattern-matching tunables
   const PEAK_G = 2.2; // Peak threshold (>= 2.2g for impact)
@@ -57,7 +62,7 @@ function useFallDetector(
   const WINDOW_MS = 2500; // Pattern search window
   const SAMPLE_MS = 50; // ~20Hz sampling
 
-  // Helper: Inject sample for simulation
+  // Helper: Inject sample for simulation with lock check
   const injectSample = (mag: number) => {
     liveWindowRef.current.push({ t: Date.now(), mag });
     
@@ -72,31 +77,64 @@ function useFallDetector(
       if (calmSlice.length > 3) {
         const avg = calmSlice.reduce((s, d) => s + d.mag, 0) / calmSlice.length;
         if (avg <= CALM_G) {
+          // Pattern matched - check lock and debounce
+          const now = Date.now();
+          
+          // Debounce check
+          if (now - lastDetectAtRef.current < DETECT_DEBOUNCE_MS) {
+            pushLog(`[DEBOUNCE] Detection suppressed (${now - lastDetectAtRef.current}ms since last)`);
+            return;
+          }
+          
+          // Sim/Live lock check
+          const canDetect = (mode === 'live') || (mode === 'sim' && simArmedRef.current);
+          
+          if (!canDetect) {
+            pushLog(`[SIM LOCK] Detection blocked - not armed (press FALL button first)`);
+            return;
+          }
+          
+          // All checks passed - DETECT!
+          lastDetectAtRef.current = now;
           pushLog(`[SIM] Pattern matched: peak detected, then calm (avg=${avg.toFixed(3)}g)`);
           setState('detected');
           onDetect('sim_fall_pattern_matched');
+          
+          // Disarm after detection
+          simArmedRef.current = false;
         }
       }
     }
   };
 
-  // Simulation triggers - Pattern-based (realistic)
+  // Simulation triggers - Pattern-based with arming
   const simFall = () => {
     setState('listening');
     liveWindowRef.current = [];
-    pushLog('[SIM] FALL injected (impact+calm sequence)');
+    pushLog('[SIM] FALL button pressed - arming detection window (2s)');
+    
+    // ARM the sim detection
+    simArmedRef.current = true;
     
     // Inject realistic fall pattern: impact → calm period
+    pushLog('[SIM] FALL injected (impact+calm sequence)');
     injectSample(2.6); // Initial impact peak
     setTimeout(() => injectSample(0.08), 100);  // Free fall starts
     setTimeout(() => injectSample(0.10), 300);  // Free fall continues
     setTimeout(() => injectSample(0.12), 500);  // Free fall continues
     setTimeout(() => injectSample(0.09), 650);  // Still in free fall - should trigger
+    
+    // Auto-disarm after 2s
+    setTimeout(() => {
+      simArmedRef.current = false;
+      pushLog('[SIM] Detection window closed (2s expired)');
+    }, 2000);
   };
 
   const simShake = () => {
     setState('listening');
     liveWindowRef.current = [];
+    simArmedRef.current = false; // Disarm
     pushLog('[SIM] SHAKE injected (noise only - no calm period)');
     
     // Inject shake pattern: random moderate movements, no calm
@@ -116,6 +154,8 @@ function useFallDetector(
     pushLog('[SIM] CANCEL - reset to idle');
     setState('idle');
     liveWindowRef.current = [];
+    simArmedRef.current = false; // Disarm
+    lastDetectAtRef.current = 0; // Reset debounce
   };
 
   const handlers = useMemo(
